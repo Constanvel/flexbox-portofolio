@@ -19,7 +19,10 @@ export function Brand() {
         alt=""
         aria-hidden="true"
       />
-      Flexbox
+      <span className="brand-copy">
+        <span>Flexbox</span>
+        <span className="brand-tagline">Flexible Innovation</span>
+      </span>
     </a>
   );
 }
