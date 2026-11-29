@@ -11,16 +11,17 @@ export const navigation = [
 export function Brand() {
   return (
     <a className="brand" href="/" aria-label="Flexbox — Beranda">
-      <img
-        className="brand-mark"
-        src="/flexbox-logo.png"
-        width="32"
-        height="34"
-        alt=""
-        aria-hidden="true"
-      />
+      <span className="brand-emblem" aria-hidden="true">
+        <img
+          className="brand-mark"
+          src="/flexbox-logo.png"
+          width="32"
+          height="34"
+          alt=""
+        />
+      </span>
       <span className="brand-copy">
-        <span>Flexbox</span>
+        <span className="brand-name">Flexbox</span>
         <span className="brand-tagline">Flexible Innovation</span>
       </span>
     </a>
@@ -64,7 +65,7 @@ export default function Navbar({ pathname, open, setOpen }) {
               setOpen(true);
             }}
           >
-            Menu <span aria-hidden="true">+</span>
+            Menu <span className="menu-icon" aria-hidden="true" />
           </button>
         </div>
       </header>
