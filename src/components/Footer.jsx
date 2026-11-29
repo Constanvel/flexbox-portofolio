@@ -6,10 +6,19 @@ export default function Footer({ scrollTo }) {
   return (
     <footer className="footer">
       <div className="container footer-top">
-        <p className="footer-lead">
-          Website bisnis, katalog produk, dan pembaruan website untuk UMKM dan
-          usaha lokal.
-        </p>
+        <div className="footer-studio">
+          <a className="footer-brand" href="/" aria-label="Flexbox — Beranda">
+            <img src="/flexbox-logo.png" width="42" height="44" alt="" />
+            <span>
+              <strong>Flexbox</strong>
+              <span>Flexible Innovation</span>
+            </span>
+          </a>
+          <p className="footer-lead">
+            Website bisnis, katalog produk, dan pembaruan website untuk UMKM dan
+            usaha lokal.
+          </p>
+        </div>
         <nav className="footer-col" aria-label="Navigasi footer">
           <p className="label">Halaman</p>
           {navigation.map(([href, label]) => (
