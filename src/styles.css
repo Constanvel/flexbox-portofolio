@@ -316,10 +316,11 @@ button {
   letter-spacing: -0.04em;
 }
 .brand-mark {
+  display: block;
   flex: none;
-  width: 14px;
-  height: 14px;
-  background: var(--color-accent);
+  width: 32px;
+  height: 34px;
+  object-fit: contain;
 }
 .header nav {
   display: flex;

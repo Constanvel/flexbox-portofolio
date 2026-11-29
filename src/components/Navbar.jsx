@@ -11,7 +11,14 @@ export const navigation = [
 export function Brand() {
   return (
     <a className="brand" href="/" aria-label="Flexbox — Beranda">
-      <span className="brand-mark" aria-hidden="true" />
+      <img
+        className="brand-mark"
+        src="/flexbox-logo.png"
+        width="32"
+        height="34"
+        alt=""
+        aria-hidden="true"
+      />
       Flexbox
     </a>
   );

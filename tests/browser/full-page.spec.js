@@ -126,7 +126,7 @@ test('each page sets its own description, canonical URL and share tags', async (
     'content',
     'noindex',
   );
-  for (const file of ['/favicon.svg', '/og-image.jpg', '/robots.txt']) {
+  for (const file of ['/flexbox-logo.png', '/og-image.jpg', '/robots.txt']) {
     expect((await request.get(file)).ok(), file).toBe(true);
   }
   expect(await (await request.get('/sitemap.xml')).text()).toContain(
