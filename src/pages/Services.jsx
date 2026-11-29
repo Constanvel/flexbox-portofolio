@@ -32,7 +32,6 @@ export default function Services() {
           {services.map((service) => (
             <article
               className="service-editorial-row"
-              id={`layanan-${service.number}`}
               key={service.number}
               data-reveal
             >
