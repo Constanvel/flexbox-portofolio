@@ -313,13 +313,14 @@ button {
   gap: 10px;
   font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
 }
 .brand-mark {
   flex: none;
-  width: 14px;
-  height: 14px;
-  background: var(--color-accent);
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 .header nav {
   display: flex;
@@ -828,6 +829,22 @@ button {
   grid-template-columns: 2fr 1fr 1fr;
   gap: 48px;
 }
+.footer-brand-col {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  min-height: 44px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-surface);
+}
 .footer-lead {
   max-width: 32ch;
   font-size: 1.25rem;
@@ -893,7 +910,7 @@ button {
   .footer-top {
     grid-template-columns: 1fr 1fr;
   }
-  .footer-lead {
+  .footer-brand-col {
     grid-column: 1 / -1;
   }
 }
