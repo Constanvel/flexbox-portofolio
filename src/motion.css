@@ -19,11 +19,6 @@
   .project-open:is(:hover, :focus-visible) .project-cutout {
     transform: none;
   }
-  .service-card:hover .service-glyph-shift,
-  .service-card:hover::before,
-  .project-fan .project-card .project-open:hover {
-    transform: none;
-  }
 }
 @media (forced-colors: active) {
   .button,

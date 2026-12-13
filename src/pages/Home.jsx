@@ -3,14 +3,6 @@ import { services, stages, questions, testimonials } from '../data/content';
 import LineTitle from '../components/LineTitle';
 import Button from '../components/Button';
 import ProjectCard from '../components/ProjectCard';
-import {
-  HeroIsometricField,
-  ServiceGlyph,
-  KaryaIsometricBackdrop,
-  DitherCorner,
-  IsometricRibbonMark,
-  EditorialWatermark,
-} from '../components/BrandGraphics';
 
 const hero = works.find((work) => work.id === 'smktelkom');
 
@@ -29,7 +21,6 @@ export default function Home({ onOpen }) {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <HeroIsometricField />
         <div className="container hero-inner">
           <div className="hero-copy">
             <p className="label" data-hero-support>
@@ -121,7 +112,6 @@ export default function Home({ onOpen }) {
           />
         </figure>
         <div className="studio-copy" data-reveal>
-          <EditorialWatermark text="FLEX" className="studio-watermark" />
           <p className="label" data-index="01">
             Tentang studio
           </p>
@@ -157,33 +147,22 @@ export default function Home({ onOpen }) {
         <div className="service-cards">
           {services.map((service) => (
             <article className="service-card" key={service.number} data-reveal>
-              <div className="service-card-top">
-                <ServiceGlyph variant={service.number} />
-                <span className="service-number">{service.number}</span>
-              </div>
+              <span className="service-number">{service.number}</span>
               <h3>{service.title}</h3>
               <p>{service.audience}</p>
             </article>
           ))}
           <div className="service-card-dark-wrap" data-reveal>
             <a className="service-card service-card-dark" href="/kontak">
-              <div className="service-card-top">
-                <ServiceGlyph variant="04" dark />
-                <span className="service-number">04</span>
-              </div>
+              <span className="service-number">04</span>
               <h3>Belum yakin yang mana?</h3>
               <p>Ceritakan usaha Anda. Kami bantu memilih.</p>
-              <IsometricRibbonMark
-                className="service-dark-accent"
-                tone="light"
-              />
             </a>
           </div>
         </div>
       </section>
 
       <section className="explorations" aria-labelledby="work-title">
-        <KaryaIsometricBackdrop />
         <div className="container">
           <header className="section-heading" data-reveal>
             <div>
@@ -196,14 +175,9 @@ export default function Home({ onOpen }) {
               Semua karya
             </Button>
           </header>
-          <div className="project-fan" data-reveal-fan>
+          <div className="project-fan">
             {works.slice(0, 3).map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onOpen={onOpen}
-                reveal={false}
-              />
+              <ProjectCard key={project.id} project={project} onOpen={onOpen} />
             ))}
           </div>
         </div>
@@ -297,8 +271,6 @@ export default function Home({ onOpen }) {
 
       <section className="container closing" aria-labelledby="closing-title">
         <div className="closing-inner" data-reveal>
-          <DitherCorner tone="light" className="closing-dither" />
-          <IsometricRibbonMark tone="light" className="closing-ribbon" />
           <p className="label">Mulai sekarang</p>
           <h2 id="closing-title">
             Ceritakan usaha Anda. Kami bantu susun websitenya.

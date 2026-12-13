@@ -1,5 +1,4 @@
 import { services, stages, questions, titles } from '../data/content';
-import { ServiceGlyph } from '../components/BrandGraphics';
 import '../pages.css';
 
 export default function Services() {
@@ -36,10 +35,7 @@ export default function Services() {
               key={service.number}
               data-reveal
             >
-              <div className="service-editorial-id">
-                <ServiceGlyph variant={service.number} />
-                <span className="support-index">{service.number}</span>
-              </div>
+              <span className="support-index">{service.number}</span>
               <div className="service-editorial-heading">
                 <h2>{service.title}</h2>
                 <p>{service.audience}</p>
