@@ -8,28 +8,30 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --color-canvas: #f7f8fa;
+  --color-canvas: #f5f7fa;
   --color-surface: #ffffff;
   --color-surface-alt: #dee3ec;
-  --color-text: #16181d;
-  --color-text-muted: #4c5260;
+  --color-text: #17191d;
+  --color-text-muted: #525a66;
   --color-divider: #c6cbd5;
+  --color-hero-border: #e2e6eb;
   --color-control-border: #656b78;
   --color-accent: #4288c8;
   --color-accent-hover: #5b9bd5;
-  --color-on-accent: #16181d;
+  --color-brand-blue: #3e83c4;
+  --color-brand-blue-strong: #2b6ba8;
+  --color-on-accent: #17191d;
   --color-accent-text: #1f5a93;
   --color-focus-ring: #1f5a93;
-  /* Derived roles for the dark hero, dark card and footer. */
+  /* Derived roles for dark card, footer and scrim. */
   --color-text-hover: #2c303a;
   --color-on-dark-muted: #c6cbd5;
   --color-dark-line: #353a44;
   --color-dark-border: #8a909c;
   --color-placeholder: #6e7482;
-  --color-scrim: rgba(22, 24, 29, 0.6);
+  --color-scrim: rgba(23, 25, 29, 0.6);
 
   --font-primary: 'Figtree', sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
   --text-display: clamp(4rem, 1rem + 13vw, 13rem);
   --text-h1: clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem);
@@ -152,18 +154,23 @@ button {
   height: 8px;
   background: currentColor;
 }
-/* Numbered section labels: [01] Layanan. */
+/* Numbered section labels: 01 Layanan. */
 .label[data-index]::before {
-  content: '[' attr(data-index) ']';
+  content: attr(data-index);
   width: auto;
   height: auto;
   background: none;
-  font-family: var(--font-mono);
-  letter-spacing: 0;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
 }
 .project-code {
-  font-family: var(--font-mono);
-  letter-spacing: 0;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 .skip-link {
   position: fixed;
@@ -298,9 +305,11 @@ button {
   width: min(1280px, 100%);
   margin-inline: auto;
   padding: 8px 8px 8px 22px;
-  border: 1px solid var(--color-divider);
+  border: 1px solid var(--color-hero-border);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px -8px rgba(23, 25, 29, 0.1);
   transition: width 0.45s var(--ease);
 }
 .is-scrolled .nav-inner {
@@ -313,13 +322,14 @@ button {
   gap: 10px;
   font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
 }
 .brand-mark {
   flex: none;
-  width: 14px;
-  height: 14px;
-  background: var(--color-accent);
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 .header nav {
   display: flex;
@@ -329,7 +339,7 @@ button {
 .header nav a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 44px;
   padding: 8px 14px;
   border-radius: var(--radius-pill);
@@ -341,9 +351,13 @@ button {
   color: var(--color-text);
 }
 .nav-index {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--color-text-muted);
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: #646d7a;
 }
 .header nav a[aria-current='page'] .nav-index {
   color: var(--color-accent-text);
@@ -413,8 +427,9 @@ button {
 }
 .menu-index {
   font-size: var(--text-label);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
   color: var(--color-text-muted);
 }
 .menu-dialog nav a > span:last-child {
@@ -487,8 +502,10 @@ button {
 }
 .flex-toggle-prop {
   margin-right: 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-primary);
   font-size: var(--text-small);
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--color-text-muted);
 }
 .flex-toggle button {
@@ -507,8 +524,9 @@ button {
   cursor: pointer;
 }
 .flex-toggle code {
-  font-family: var(--font-mono);
+  font-family: var(--font-primary);
   font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--color-accent-text);
 }
 .flex-toggle button[aria-pressed='true'] {
@@ -692,8 +710,10 @@ button {
 }
 .study-stack {
   margin-top: 16px;
-  font-family: var(--font-mono);
+  font-family: var(--font-primary);
   font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 .study-visit {
   margin-top: 20px;
@@ -828,6 +848,22 @@ button {
   grid-template-columns: 2fr 1fr 1fr;
   gap: 48px;
 }
+.footer-brand-col {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  min-height: 44px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-surface);
+}
 .footer-lead {
   max-width: 32ch;
   font-size: 1.25rem;
@@ -893,7 +929,7 @@ button {
   .footer-top {
     grid-template-columns: 1fr 1fr;
   }
-  .footer-lead {
+  .footer-brand-col {
     grid-column: 1 / -1;
   }
 }
