@@ -45,41 +45,43 @@ export default function Home({ onOpen }) {
             </div>
           </div>
           <figure className="hero-visual" data-hero-visual>
-            <div className="device-laptop">
-              <div className="device-bar" aria-hidden="true">
-                <span />
-                <span />
-                <span />
+            <div className="hero-devices">
+              <div className="device-laptop">
+                <div className="device-bar" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="hero-preview">
+                  <img
+                    className="project-shot"
+                    src={`/images/works/${hero.image}.webp`}
+                    alt={`Tampilan desktop website ${hero.name}`}
+                    width="1200"
+                    height="750"
+                    fetchPriority="high"
+                  />
+                  {hero.annotations.map((note, i) => (
+                    <span
+                      className="fig-pin"
+                      key={note.text}
+                      style={{ left: `${note.x}%`, top: `${note.y}%` }}
+                      aria-hidden="true"
+                    >
+                      {i + 1}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div className="hero-preview">
+              <div className="device-phone">
                 <img
                   className="project-shot"
-                  src={`/images/works/${hero.image}.webp`}
-                  alt={`Tampilan desktop website ${hero.name}`}
-                  width="1200"
-                  height="750"
-                  fetchPriority="high"
+                  src={`/images/works/${hero.image}-mobile.webp`}
+                  alt={`Tampilan mobile website ${hero.name}`}
+                  width="585"
+                  height="1266"
                 />
-                {hero.annotations.map((note, i) => (
-                  <span
-                    className="fig-pin"
-                    key={note.text}
-                    style={{ left: `${note.x}%`, top: `${note.y}%` }}
-                    aria-hidden="true"
-                  >
-                    {i + 1}
-                  </span>
-                ))}
               </div>
-            </div>
-            <div className="device-phone">
-              <img
-                className="project-shot"
-                src={`/images/works/${hero.image}-mobile.webp`}
-                alt={`Tampilan mobile website ${hero.name}`}
-                width="585"
-                height="1266"
-              />
             </div>
             <figcaption>
               <span className="fig-title">
