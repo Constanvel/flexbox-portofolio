@@ -1,17 +1,12 @@
 import ProjectPreview from './previews/ProjectPreview';
 import { Arrow } from './Button';
-export default function ProjectCard({
-  project,
-  onOpen,
-  featured = false,
-  reveal = true,
-}) {
+export default function ProjectCard({ project, onOpen, featured = false }) {
   const live = Boolean(project.url);
   const action = live ? 'Lihat karya' : 'Lihat studi desain';
   return (
     <article
       className={`project-card ${featured ? 'is-featured' : ''}`}
-      {...(reveal ? { 'data-reveal': '' } : {})}
+      data-reveal
     >
       <button
         className="project-open"

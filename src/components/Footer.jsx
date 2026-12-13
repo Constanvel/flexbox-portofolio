@@ -1,12 +1,10 @@
 import { navigation } from './Navbar';
 import { channels } from '../data/content';
 import ContactIcon from './ContactIcon';
-import { DitherCorner, FooterWordmarkGraphic } from './BrandGraphics';
 
 export default function Footer({ scrollTo }) {
   return (
     <footer className="footer">
-      <DitherCorner tone="subtle-dark" className="footer-dither" />
       <div className="container footer-top">
         <div className="footer-brand-col">
           <a className="footer-brand" href="/" aria-label="Flexbox — Beranda">
@@ -59,7 +57,9 @@ export default function Footer({ scrollTo }) {
         <span>© {new Date().getFullYear()} Flexbox</span>
         <span>Tim pengembang website untuk UMKM.</span>
       </div>
-      <FooterWordmarkGraphic />
+      <p className="footer-wordmark" aria-hidden="true">
+        Flexbox
+      </p>
     </footer>
   );
 }

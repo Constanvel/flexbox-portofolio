@@ -31,14 +31,6 @@ export default function useReveal(root, reduced) {
         duration: motion.visual,
         ease: motion.ease,
       });
-      reveal('[data-brand-ribbon]', {
-        x: 18,
-        y: -10,
-        opacity: 0,
-        duration: motion.visual,
-        stagger: 0.1,
-        ease: motion.ease,
-      });
       const heroPreviews = select('.hero-preview');
       if (heroPreviews.length)
         gsap.fromTo(
@@ -51,33 +43,6 @@ export default function useReveal(root, reduced) {
             clearProps: 'clipPath',
           },
         );
-      const fan = select('[data-reveal-fan]');
-      const fanCards = select('[data-reveal-fan] .project-card');
-      if (fan.length && fanCards.length) {
-        gsap.from(fanCards, {
-          y: 28,
-          opacity: 0,
-          duration: motion.reveal,
-          stagger: 0.1,
-          ease: motion.ease,
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: fan[0], start: 'top 84%', once: true },
-        });
-      }
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        select('[data-brand-parallax]').forEach((el) => {
-          gsap.to(el, {
-            yPercent: -6,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el.parentElement,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.8,
-            },
-          });
-        });
-      }
       gsap.utils.toArray('[data-reveal]').forEach((element) => {
         gsap.from(element, {
           y: 18,
@@ -90,7 +55,7 @@ export default function useReveal(root, reduced) {
     }, root);
     const focus = (event) => {
       const group = event.target.closest(
-        '[data-reveal], [data-reveal-fan] .project-card, [data-hero-support], [data-hero-visual]',
+        '[data-reveal], [data-hero-support], [data-hero-visual]',
       );
       if (group) {
         gsap.killTweensOf(group);

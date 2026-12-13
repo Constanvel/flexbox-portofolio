@@ -1,8 +1,4 @@
 import { titles, team } from '../data/content';
-import {
-  EditorialWatermark,
-  IsometricRibbonMark,
-} from '../components/BrandGraphics';
 import '../pages.css';
 
 const principles = [
@@ -24,8 +20,6 @@ export default function About() {
   return (
     <div className="support-page about-page">
       <header className="container page-intro support-intro" data-reveal>
-        <EditorialWatermark text="FORM" className="about-watermark" />
-        <IsometricRibbonMark className="about-intro-mark" />
         <p className="eyebrow">Tentang Flexbox</p>
         <h1>{titles.about}</h1>
         <p>
@@ -61,12 +55,6 @@ export default function About() {
                 ))}
               </ul>
               <p className="member-focus">{member.focus}</p>
-              {i === 0 && (
-                <IsometricRibbonMark
-                  className="member-lead-accent"
-                  tone="light"
-                />
-              )}
             </li>
           ))}
         </ol>

@@ -19,8 +19,6 @@
   --color-accent: #4288c8;
   --color-accent-hover: #5b9bd5;
   --color-brand-blue: #3e83c4;
-  --color-blue-light: #dceaf6;
-  --color-blue-deep: #285f96;
   --color-brand-blue-strong: #2b6ba8;
   --color-on-accent: #17191d;
   --color-accent-text: #1f5a93;
@@ -833,17 +831,11 @@ button {
 
 /* ---------- Footer ---------- */
 .footer {
-  position: relative;
   margin-top: var(--space-section);
   padding-top: clamp(48px, 6vw, 80px);
   overflow: clip;
   background: var(--color-text);
   color: var(--color-surface);
-}
-.footer-top,
-.footer-bottom {
-  position: relative;
-  z-index: 1;
 }
 .footer p {
   color: var(--color-on-dark-muted);
@@ -907,8 +899,6 @@ button {
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-surface);
-  font-size: var(--text-small);
-  white-space: nowrap;
   cursor: pointer;
 }
 .footer-bottom {
@@ -922,10 +912,18 @@ button {
   font-size: var(--text-small);
   color: var(--color-on-dark-muted);
 }
-.footer-dither {
-  top: 0;
-  right: 0;
-  z-index: 0;
+.footer .footer-wordmark {
+  max-width: none;
+  margin: 0;
+  padding-inline: var(--space-gutter);
+  color: var(--color-accent);
+  font-size: clamp(5rem, 24vw, 22rem);
+  font-weight: 700;
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateY(0.1em);
 }
 @media (max-width: 760px) {
   .footer-top {
