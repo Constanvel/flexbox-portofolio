@@ -1,0 +1,145 @@
+/* ---------- Modular Brand Graphic System (FLEX / FORM) ---------- */
+.hero-iso-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: clip;
+}
+.hero-iso-svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(64%, 860px);
+  height: 100%;
+  opacity: 0.95;
+}
+@media (max-width: 1023px) {
+  .hero-iso-svg {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 62%;
+    opacity: 0.72;
+  }
+}
+
+.service-glyph {
+  flex: none;
+  display: block;
+}
+.service-glyph-shift {
+  transition: transform 0.35s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover .service-glyph-shift {
+    transform: translate(2px, -1px);
+  }
+}
+
+.karya-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: clip;
+}
+.karya-backdrop-svg {
+  width: 100%;
+  height: 112%;
+  display: block;
+}
+
+.dither-corner {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.iso-ribbon-mark {
+  pointer-events: none;
+  user-select: none;
+}
+
+.editorial-watermark {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  height: auto;
+  z-index: 0;
+}
+.editorial-watermark-text {
+  font-family: var(--font-primary);
+  font-size: 132px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+.studio-watermark {
+  top: -32px;
+  right: 0;
+  width: clamp(220px, 26vw, 340px);
+}
+.about-watermark {
+  top: clamp(92px, 12vw, 150px);
+  right: var(--space-gutter);
+  width: clamp(240px, 28vw, 380px);
+}
+.about-intro-mark {
+  position: absolute;
+  top: clamp(130px, 16vw, 200px);
+  right: calc(var(--space-gutter) + 12px);
+  width: clamp(110px, 14vw, 170px);
+  height: auto;
+  z-index: 0;
+  opacity: 0.85;
+}
+.closing-dither {
+  top: 0;
+  right: 0;
+  z-index: 0;
+}
+.closing-ribbon {
+  position: absolute;
+  right: 28px;
+  bottom: -18px;
+  width: 180px;
+  height: auto;
+  opacity: 0.7;
+  z-index: 0;
+}
+@media (max-width: 760px) {
+  .about-intro-mark,
+  .closing-ribbon {
+    display: none;
+  }
+  .studio-watermark {
+    top: -18px;
+    width: 180px;
+  }
+  .about-watermark {
+    top: 96px;
+    width: 190px;
+    opacity: 0.72;
+  }
+}
+
+.footer-wordmark-wrap {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+  overflow: hidden;
+}
+.footer-wordmark-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateY(8%);
+}
+.footer-wordmark-text {
+  font-family: var(--font-primary);
+  font-size: 274px;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
