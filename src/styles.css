@@ -833,11 +833,17 @@ button {
 
 /* ---------- Footer ---------- */
 .footer {
+  position: relative;
   margin-top: var(--space-section);
   padding-top: clamp(48px, 6vw, 80px);
   overflow: clip;
   background: var(--color-text);
   color: var(--color-surface);
+}
+.footer-top,
+.footer-bottom {
+  position: relative;
+  z-index: 1;
 }
 .footer p {
   color: var(--color-on-dark-muted);
@@ -914,18 +920,10 @@ button {
   font-size: var(--text-small);
   color: var(--color-on-dark-muted);
 }
-.footer .footer-wordmark {
-  max-width: none;
-  margin: 0;
-  padding-inline: var(--space-gutter);
-  color: var(--color-accent);
-  font-size: clamp(5rem, 24vw, 22rem);
-  font-weight: 700;
-  line-height: 0.78;
-  letter-spacing: -0.06em;
-  text-align: center;
-  white-space: nowrap;
-  transform: translateY(0.1em);
+.footer-dither {
+  top: 0;
+  right: 0;
+  z-index: 0;
 }
 @media (max-width: 760px) {
   .footer-top {
