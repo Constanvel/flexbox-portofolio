@@ -386,9 +386,23 @@ export function IsometricRibbonMark({ className = '', tone = 'blue' }) {
 
 export function EditorialWatermark({ text, className = '' }) {
   return (
-    <span className={`editorial-watermark ${className}`} aria-hidden="true">
-      {text}
-    </span>
+    <svg
+      className={`editorial-watermark ${className}`}
+      viewBox="0 0 460 124"
+      fill="none"
+      aria-hidden="true"
+    >
+      <text
+        x="460"
+        y="108"
+        textAnchor="end"
+        fill="#dceaf6"
+        fillOpacity="0.62"
+        className="editorial-watermark-text"
+      >
+        {text}
+      </text>
+    </svg>
   );
 }
 

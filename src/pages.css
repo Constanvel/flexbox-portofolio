@@ -387,14 +387,16 @@
     transform 0.4s var(--ease),
     box-shadow 0.4s var(--ease);
 }
-.project-fan .project-card:nth-child(1) .project-open {
-  transform: rotate(-1.5deg) translateY(10px);
-}
-.project-fan .project-card:nth-child(2) .project-open {
-  transform: translateY(-4px);
-}
-.project-fan .project-card:nth-child(3) .project-open {
-  transform: rotate(1.5deg) translateY(10px);
+@media (min-width: 861px) {
+  .project-fan .project-card:nth-child(1) .project-open {
+    transform: rotate(-1.5deg) translateY(10px);
+  }
+  .project-fan .project-card:nth-child(2) .project-open {
+    transform: translateY(-4px);
+  }
+  .project-fan .project-card:nth-child(3) .project-open {
+    transform: rotate(1.5deg) translateY(10px);
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .project-fan .project-card .project-open:hover {

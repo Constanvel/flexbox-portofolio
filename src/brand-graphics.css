@@ -67,23 +67,24 @@
   position: absolute;
   pointer-events: none;
   user-select: none;
-  font-family: var(--font-primary);
-  font-weight: 800;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  color: var(--color-blue-light);
-  opacity: 0.45;
+  height: auto;
   z-index: 0;
 }
+.editorial-watermark-text {
+  font-family: var(--font-primary);
+  font-size: 132px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
 .studio-watermark {
-  top: -36px;
+  top: -32px;
   right: 0;
-  font-size: clamp(4.5rem, 9vw, 8.5rem);
+  width: clamp(220px, 26vw, 340px);
 }
 .about-watermark {
   top: clamp(92px, 12vw, 150px);
   right: var(--space-gutter);
-  font-size: clamp(5rem, 11vw, 10rem);
+  width: clamp(240px, 28vw, 380px);
 }
 .about-intro-mark {
   position: absolute;
@@ -115,12 +116,12 @@
   }
   .studio-watermark {
     top: -18px;
-    font-size: 4rem;
+    width: 180px;
   }
   .about-watermark {
     top: 96px;
-    font-size: 4.5rem;
-    opacity: 0.35;
+    width: 190px;
+    opacity: 0.72;
   }
 }
 

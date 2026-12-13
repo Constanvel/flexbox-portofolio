@@ -907,6 +907,8 @@ button {
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-surface);
+  font-size: var(--text-small);
+  white-space: nowrap;
   cursor: pointer;
 }
 .footer-bottom {
