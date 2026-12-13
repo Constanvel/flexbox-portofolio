@@ -8,25 +8,28 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --color-canvas: #f7f8fa;
+  --color-canvas: #f5f7fa;
   --color-surface: #ffffff;
   --color-surface-alt: #dee3ec;
-  --color-text: #16181d;
-  --color-text-muted: #4c5260;
+  --color-text: #17191d;
+  --color-text-muted: #525a66;
   --color-divider: #c6cbd5;
+  --color-hero-border: #e2e6eb;
   --color-control-border: #656b78;
   --color-accent: #4288c8;
   --color-accent-hover: #5b9bd5;
-  --color-on-accent: #16181d;
+  --color-brand-blue: #3e83c4;
+  --color-brand-blue-strong: #2b6ba8;
+  --color-on-accent: #17191d;
   --color-accent-text: #1f5a93;
   --color-focus-ring: #1f5a93;
-  /* Derived roles for the dark hero, dark card and footer. */
+  /* Derived roles for dark card, footer and scrim. */
   --color-text-hover: #2c303a;
   --color-on-dark-muted: #c6cbd5;
   --color-dark-line: #353a44;
   --color-dark-border: #8a909c;
   --color-placeholder: #6e7482;
-  --color-scrim: rgba(22, 24, 29, 0.6);
+  --color-scrim: rgba(23, 25, 29, 0.6);
 
   --font-primary: 'Figtree', sans-serif;
 
@@ -302,9 +305,11 @@ button {
   width: min(1280px, 100%);
   margin-inline: auto;
   padding: 8px 8px 8px 22px;
-  border: 1px solid var(--color-divider);
+  border: 1px solid var(--color-hero-border);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px -8px rgba(23, 25, 29, 0.1);
   transition: width 0.45s var(--ease);
 }
 .is-scrolled .nav-inner {
