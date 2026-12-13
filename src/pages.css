@@ -11,7 +11,8 @@
 .service-number,
 .support-index {
   font-size: var(--text-label);
-  font-weight: 500;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
   color: var(--color-text-muted);
 }
@@ -99,7 +100,8 @@
   border-radius: 50%;
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font: 600 0.75rem/1 var(--font-mono);
+  font: 700 0.75rem/1 var(--font-primary);
+  font-variant-numeric: tabular-nums;
   box-shadow: 0 0 0 4px rgba(66, 136, 200, 0.35);
   transform: translate(-50%, -50%);
 }
@@ -131,7 +133,8 @@
   border-radius: 50%;
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font: 600 0.6875rem/1 var(--font-mono);
+  font: 700 0.6875rem/1 var(--font-primary);
+  font-variant-numeric: tabular-nums;
 }
 .device-phone {
   position: absolute;
@@ -262,7 +265,8 @@
   color: var(--color-on-accent);
 }
 .explorations .text-link,
-.explorations .label {
+.explorations .label,
+.explorations .label[data-index]::before {
   color: var(--color-on-accent);
 }
 .explorations .section-heading h2 {
@@ -633,7 +637,9 @@ details[open] .faq-indicator::after {
   font-size: 2.5rem;
 }
 .member-index {
-  font: 500 var(--text-label) / 1 var(--font-mono);
+  font: 600 var(--text-label) / 1 var(--font-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
   color: var(--color-text-muted);
 }
 .is-lead .member-index,

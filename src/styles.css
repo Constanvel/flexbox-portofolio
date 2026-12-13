@@ -29,7 +29,6 @@
   --color-scrim: rgba(22, 24, 29, 0.6);
 
   --font-primary: 'Figtree', sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
   --text-display: clamp(4rem, 1rem + 13vw, 13rem);
   --text-h1: clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem);
@@ -152,18 +151,23 @@ button {
   height: 8px;
   background: currentColor;
 }
-/* Numbered section labels: [01] Layanan. */
+/* Numbered section labels: 01 Layanan. */
 .label[data-index]::before {
-  content: '[' attr(data-index) ']';
+  content: attr(data-index);
   width: auto;
   height: auto;
   background: none;
-  font-family: var(--font-mono);
-  letter-spacing: 0;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
 }
 .project-code {
-  font-family: var(--font-mono);
-  letter-spacing: 0;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 .skip-link {
   position: fixed;
@@ -330,7 +334,7 @@ button {
 .header nav a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-height: 44px;
   padding: 8px 14px;
   border-radius: var(--radius-pill);
@@ -342,9 +346,13 @@ button {
   color: var(--color-text);
 }
 .nav-index {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--color-text-muted);
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: #646d7a;
 }
 .header nav a[aria-current='page'] .nav-index {
   color: var(--color-accent-text);
@@ -414,8 +422,9 @@ button {
 }
 .menu-index {
   font-size: var(--text-label);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
   color: var(--color-text-muted);
 }
 .menu-dialog nav a > span:last-child {
@@ -488,8 +497,10 @@ button {
 }
 .flex-toggle-prop {
   margin-right: 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-primary);
   font-size: var(--text-small);
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--color-text-muted);
 }
 .flex-toggle button {
@@ -508,8 +519,9 @@ button {
   cursor: pointer;
 }
 .flex-toggle code {
-  font-family: var(--font-mono);
+  font-family: var(--font-primary);
   font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--color-accent-text);
 }
 .flex-toggle button[aria-pressed='true'] {
@@ -693,8 +705,10 @@ button {
 }
 .study-stack {
   margin-top: 16px;
-  font-family: var(--font-mono);
+  font-family: var(--font-primary);
   font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 .study-visit {
   margin-top: 20px;
