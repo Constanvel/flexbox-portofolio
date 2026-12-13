@@ -4,7 +4,7 @@ import LineTitle from '../components/LineTitle';
 import Button from '../components/Button';
 import ProjectCard from '../components/ProjectCard';
 
-const hero = works[0];
+const hero = works.find((work) => work.id === 'smktelkom');
 
 const photos = [
   [

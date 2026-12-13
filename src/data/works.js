@@ -30,7 +30,7 @@ export const works = [
     code: 'WEB-02',
     name: 'SMK Telkom Purwokerto',
     type: 'Website sekolah',
-    url: 'https://mainweb.smktelkom-pwt.sch.id/',
+    url: 'https://smktelkom-pwt.sch.id/',
     image: 'smktelkom',
     summary:
       'Website utama sekolah vokasi teknologi: jurusan, prestasi, dan pendaftaran siswa baru dalam satu halaman yang mudah dijelajahi.',
@@ -43,6 +43,23 @@ export const works = [
       'FAQ jurusan dan pilihan bahasa',
     ],
     stack: ['Vite'],
+    annotations: [
+      {
+        x: 74,
+        y: 5.5,
+        text: 'Navigasi terstruktur lengkap dengan pilihan bahasa dan tombol SPMB',
+      },
+      {
+        x: 36,
+        y: 40,
+        text: 'Aksi utama daftar SPMB dan lihat jurusan langsung di bagian hero',
+      },
+      {
+        x: 56,
+        y: 60.5,
+        text: 'Kartu pintas ke pendaftaran SPMB, asisten NEXA AI, dan pencari jurusan',
+      },
+    ],
   },
   {
     id: 'menfess',
