@@ -104,10 +104,10 @@ export default function Home({ onOpen }) {
       >
         <figure className="studio-media media-card" data-reveal="media">
           <img
-            src="/images/process-meeting.jpg"
-            alt="Beberapa orang bekerja bersama di depan laptop"
-            width="2048"
-            height="1536"
+            src="/images/team-meeting.jpg"
+            alt="Lima anggota Flexbox bekerja bersama dengan laptop di meja"
+            width="1280"
+            height="959"
             loading="lazy"
           />
         </figure>

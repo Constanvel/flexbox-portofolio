@@ -229,8 +229,8 @@
   object-fit: cover;
 }
 .studio-media img {
-  aspect-ratio: 1;
-  object-position: 55% 45%;
+  aspect-ratio: 1280 / 959;
+  object-position: center;
 }
 .studio-copy {
   display: grid;
@@ -525,6 +525,43 @@ details[open] .faq-indicator::after {
 /* ---------- Support pages ---------- */
 .support-intro h1 {
   max-width: 18ch;
+}
+.about-page .support-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+.about-intro-copy {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.about-intro-copy h1 {
+  margin: 0;
+}
+.about-intro-copy > p:not(.eyebrow) {
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--text-body);
+}
+.about-team-photo {
+  width: 100%;
+  max-width: 360px;
+  justify-self: end;
+}
+.about-team-photo img {
+  display: block;
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+@media (max-width: 760px) {
+  .about-page .support-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-team-photo {
+    justify-self: center;
+  }
 }
 .support-jump-links {
   display: flex;
