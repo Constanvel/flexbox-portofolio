@@ -114,11 +114,11 @@ test('each page sets its own description, canonical URL and share tags', async (
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://flexbox-portofolio.vercel.app/karya',
+    'https://flexboxstudio.site/karya',
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://flexbox-portofolio.vercel.app/og-image.jpg',
+    'https://flexboxstudio.site/og-image.jpg',
   );
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await page.goto('/tidak-ada');
@@ -130,6 +130,6 @@ test('each page sets its own description, canonical URL and share tags', async (
     expect((await request.get(file)).ok(), file).toBe(true);
   }
   expect(await (await request.get('/sitemap.xml')).text()).toContain(
-    '<loc>https://flexbox-portofolio.vercel.app/kontak</loc>',
+    '<loc>https://flexboxstudio.site/kontak</loc>',
   );
 });

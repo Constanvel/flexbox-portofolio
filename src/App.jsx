@@ -21,7 +21,7 @@ const legacy = {
 const pathname = window.location.pathname.replace(/\/$/, '') || '/';
 if (pathname === '/' && legacy[window.location.hash.slice(1)])
   window.location.replace(legacy[window.location.hash.slice(1)]);
-const SITE = 'https://flexbox-portofolio.vercel.app';
+const SITE = 'https://flexboxstudio.site';
 // [judul tab, deskripsi untuk Google dan pratinjau share]
 const meta = {
   '/': [

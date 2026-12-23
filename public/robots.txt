@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://flexbox-portofolio.vercel.app/sitemap.xml
+Sitemap: https://flexboxstudio.site/sitemap.xml
