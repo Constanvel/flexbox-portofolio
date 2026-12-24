@@ -19,7 +19,7 @@ for (const [route, title] of routes) {
     await page.evaluate(() => document.fonts.ready);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
-    await expect(page).toHaveTitle(/Flexbox/);
+    await expect(page).toHaveTitle(/FlexBox Studio/);
     await expect(page.getByRole('main')).toHaveCount(1);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
@@ -106,8 +106,29 @@ test('each page sets its own description, canonical URL and share tags', async (
   page,
   request,
 }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(
+    'FlexBox Studio — Jasa Pembuatan Website untuk Bisnis dan Pendidikan',
+  );
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+    'content',
+    'FlexBox Studio',
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    /bisnis, UMKM, sekolah, dan lembaga pendidikan/,
+  );
+  const site = JSON.parse(
+    await page.locator('script[type="application/ld+json"]').textContent(),
+  );
+  expect(site).toMatchObject({
+    '@type': 'WebSite',
+    name: 'FlexBox Studio',
+    url: 'https://flexboxstudio.site/',
+  });
+
   await page.goto('/karya');
-  await expect(page).toHaveTitle('Karya kami — Flexbox');
+  await expect(page).toHaveTitle('Karya kami — FlexBox Studio');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
     /SAGARA, SMK Telkom Purwokerto/,

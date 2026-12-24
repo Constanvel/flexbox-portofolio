@@ -24,7 +24,7 @@ export default function Home({ onOpen }) {
         <div className="container hero-inner">
           <div className="hero-copy">
             <p className="label" data-hero-support>
-              Flexbox · Studio website untuk UMKM
+              FlexBox Studio · Bisnis dan pendidikan
             </p>
             <LineTitle
               id="hero-title"
@@ -32,9 +32,9 @@ export default function Home({ onOpen }) {
             />
             <div className="hero-foot" data-hero-support>
               <p>
-                Kami menyusun informasi usaha Anda menjadi website yang mudah
-                dibaca, cepat dibuka di ponsel, dan memudahkan pelanggan
-                menghubungi Anda.
+                Kami membuat website yang mudah digunakan di ponsel untuk
+                bisnis, sekolah, dan lembaga pendidikan. Pengunjung bisa
+                menemukan informasi dan menghubungi Anda dengan mudah.
               </p>
               <div className="hero-actions">
                 <Button href="/kontak">Hubungi kami</Button>

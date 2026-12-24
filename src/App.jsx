@@ -25,8 +25,8 @@ const SITE = 'https://flexboxstudio.site';
 // [judul tab, deskripsi untuk Google dan pratinjau share]
 const meta = {
   '/': [
-    'Website yang jelas untuk usaha Anda',
-    'Tim kecil yang membuat website bisnis, katalog produk, dan pembaruan website untuk UMKM dan usaha lokal.',
+    'FlexBox Studio — Jasa Pembuatan Website untuk Bisnis dan Pendidikan',
+    'FlexBox Studio membuat website untuk bisnis, UMKM, sekolah, dan lembaga pendidikan. Lihat karya kami dan diskusikan kebutuhan website Anda.',
   ],
   '/karya': [
     'Karya kami',
@@ -37,8 +37,8 @@ const meta = {
     'Website bisnis, katalog produk, dan pembaruan website. Lingkup, biaya, dan tahapannya dibahas di awal.',
   ],
   '/tentang': [
-    'Tim Flexbox',
-    'Kenali tim Flexbox: Adit, Rainer, Fahkri, Bima, dan Kiandra, serta cara kami mengambil keputusan.',
+    'Tim kami',
+    'Kenali tim FlexBox Studio: Adit, Rainer, Fahkri, Bima, dan Kiandra, serta cara kami mengambil keputusan.',
   ],
   '/kontak': [
     'Mari bahas website Anda',
@@ -53,7 +53,7 @@ export default function App() {
   useReveal(root, reduced);
   useEffect(() => {
     const [title, description] = meta[pathname] || ['Halaman tidak ditemukan'];
-    document.title = `${title} — Flexbox`;
+    document.title = pathname === '/' ? title : `${title} — FlexBox Studio`;
     const set = (selector, value) =>
       value && document.querySelector(selector)?.setAttribute('content', value);
     set('meta[name="description"]', description);
