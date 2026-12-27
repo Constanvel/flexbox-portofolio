@@ -700,7 +700,7 @@ button {
   border-radius: var(--radius-pill);
 }
 .preview-switch button {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 16px;
   border: 0;
   border-radius: var(--radius-pill);
