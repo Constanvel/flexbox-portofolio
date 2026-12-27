@@ -713,7 +713,7 @@ details[open] .faq-indicator::after {
 /* ---------- Team ---------- */
 .member-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
@@ -722,53 +722,37 @@ details[open] .faq-indicator::after {
 .member-card {
   display: grid;
   align-content: start;
-  gap: 12px;
-  padding: 28px;
+  padding: 8px;
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-3);
   background: var(--color-surface);
-  transition:
-    transform 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
 }
 .member-card.is-lead {
-  grid-column: span 2;
-  align-content: space-between;
-  border-color: transparent;
   background: var(--color-text);
   color: var(--color-surface);
+  border-color: transparent;
 }
-.member-top {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  margin-bottom: 8px;
+.member-photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-2);
+  background: var(--color-surface-alt);
 }
-.member-avatar {
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.55);
+  transform-origin: 50% 54%;
+}
+.member-info {
   display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  align-content: start;
+  gap: 12px;
+  padding: 20px 12px 16px;
+}
+.member-card h3 {
   font-size: 1.5rem;
-  font-weight: 600;
-}
-.is-lead .member-avatar {
-  width: 96px;
-  height: 96px;
-  font-size: 2.5rem;
-}
-.member-index {
-  font: 600 var(--text-label) / 1 var(--font-primary);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  color: var(--color-text-muted);
-}
-.is-lead .member-index,
-.is-lead .member-focus {
-  color: var(--color-on-dark-muted);
 }
 .member-roles {
   display: flex;
@@ -779,42 +763,44 @@ details[open] .faq-indicator::after {
   list-style: none;
 }
 .member-roles li {
-  padding: 4px 12px;
-  border: 1px solid var(--color-control-border);
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
+  background: #eaf2fc;
+  color: var(--color-brand-blue-strong);
   font-size: var(--text-label);
-  font-weight: 500;
+  font-weight: 600;
 }
 .is-lead .member-roles li {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-.member-card h3 {
-  font-size: 1.75rem;
-}
-.is-lead h3 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  background: #294767;
+  color: var(--color-surface);
 }
 .member-focus {
+  font-size: var(--text-small);
   color: var(--color-text-muted);
 }
-@media (hover: hover) and (pointer: fine) {
-  .member-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-media);
-  }
+.is-lead .member-focus {
+  color: var(--color-on-dark-muted);
 }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .member-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (max-width: 560px) {
-  .member-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .member-card.is-lead {
-    grid-column: auto;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .is-lead .member-info {
+    padding: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .member-grid,
+  .member-card.is-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .is-lead .member-info {
+    padding: 20px 12px 16px;
   }
 }
 

@@ -39,7 +39,7 @@ const meta = {
   ],
   '/tentang': [
     'Tim kami',
-    'Kenali tim FlexBox Studio: Adit, Rainer, Fahkri, Bima, dan Kiandra, serta cara kami mengambil keputusan.',
+    'Kenali tim FlexBox Studio: Adit, Rainer, Bima, Kiandra, dan Fakhri, serta peran mereka dalam desain dan pengembangan website.',
   ],
   '/kontak': [
     'Mari bahas website Anda',

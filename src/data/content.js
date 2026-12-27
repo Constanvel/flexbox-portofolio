@@ -108,32 +108,40 @@ export const titles = {
   notFound: 'Halaman ini tidak ditemukan',
 };
 
-// Anggota tim, urut dari ketua.
 export const team = [
   {
     name: 'Adit',
-    role: 'Ketua',
-    focus: 'Memimpin tim, mengatur jadwal, dan menjaga arah setiap proyek.',
+    photo: '/images/team/adit.webp',
+    role: 'Leader · Fullstack',
+    focus:
+      'Memimpin tim dan mengembangkan aplikasi dari tampilan hingga server.',
   },
   {
     name: 'Rainer',
-    role: 'Wakil · Frontend',
-    focus: 'Halaman responsif dan interaksi yang ringan.',
-  },
-  {
-    name: 'Fahkri',
-    role: 'UI/UX',
-    focus: 'Susunan informasi, riset kebutuhan, dan tampilan.',
+    photo: '/images/team/rainer.webp',
+    role: 'Wakil Ketua · Frontend',
+    focus:
+      'Mendampingi ketua dan membangun antarmuka yang nyaman digunakan di berbagai layar.',
   },
   {
     name: 'Bima',
-    role: 'UI/UX',
-    focus: 'Susunan informasi, riset kebutuhan, dan tampilan.',
+    photo: '/images/team/bima.webp',
+    role: 'UI/UX · Kreatif',
+    focus:
+      'Merancang alur pengguna dan mengembangkan konsep visual untuk setiap proyek.',
   },
   {
     name: 'Kiandra',
-    role: 'Backend',
-    focus: 'Formulir, data, dan integrasi bila dibutuhkan.',
+    photo: '/images/team/kiandra.webp',
+    role: 'Backend · Keamanan',
+    focus: 'Mengelola server, basis data, dan keamanan akses aplikasi.',
+  },
+  {
+    name: 'Fakhri',
+    photo: '/images/team/fakhri.webp',
+    role: 'Bendahara · UI/UX',
+    focus:
+      'Mengelola kas tim serta merancang tampilan dan pengalaman pengguna.',
   },
 ];
 

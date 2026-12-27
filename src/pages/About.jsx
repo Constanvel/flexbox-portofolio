@@ -51,20 +51,24 @@ export default function About() {
               key={member.name}
               data-reveal
             >
-              <div className="member-top" aria-hidden="true">
-                <span className="member-avatar">{member.name[0]}</span>
-                <span className="member-index">
-                  {String(i + 1).padStart(2, '0')}/
-                  {String(team.length).padStart(2, '0')}
-                </span>
+              <div className="member-photo">
+                <img
+                  src={member.photo}
+                  alt={`Foto ${member.name}`}
+                  width="800"
+                  height="1201"
+                  loading="lazy"
+                />
               </div>
-              <h3>{member.name}</h3>
-              <ul className="member-roles" aria-label="Peran">
-                {member.role.split(' · ').map((role) => (
-                  <li key={role}>{role}</li>
-                ))}
-              </ul>
-              <p className="member-focus">{member.focus}</p>
+              <div className="member-info">
+                <h3>{member.name}</h3>
+                <ul className="member-roles" aria-label="Peran">
+                  {member.role.split(' · ').map((role) => (
+                    <li key={role}>{role}</li>
+                  ))}
+                </ul>
+                <p className="member-focus">{member.focus}</p>
+              </div>
             </li>
           ))}
         </ol>
