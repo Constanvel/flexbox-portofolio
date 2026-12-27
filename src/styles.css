@@ -523,6 +523,7 @@ button {
 .project-open {
   display: flex;
   flex-direction: column;
+  height: 100%;
   width: 100%;
   padding: 8px;
   border: 0;
@@ -534,6 +535,7 @@ button {
 }
 .project-image {
   position: relative;
+  width: 100%;
   display: block;
   overflow: hidden;
   border-radius: var(--radius-2);
@@ -572,6 +574,8 @@ button {
 }
 .project-meta {
   display: grid;
+  flex: 1;
+  grid-template-rows: auto auto 1fr auto;
   gap: 8px;
   padding: 18px 14px 14px;
 }
