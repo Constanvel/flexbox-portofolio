@@ -208,7 +208,7 @@
 }
 .project-fan {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   padding-block: 12px;
 }
@@ -887,7 +887,7 @@ details[open] .faq-indicator::after {
     grid-column: 2;
   }
   .project-fan {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     max-width: 480px;
   }
 
