@@ -111,37 +111,34 @@ export const titles = {
 export const team = [
   {
     name: 'Adit',
-    photo: '/images/team/adit.webp',
+    photo: '/images/team/adit-portrait.webp',
     role: 'Leader · Fullstack',
     focus:
-      'Memimpin tim dan mengembangkan aplikasi dari tampilan hingga server.',
+      'Saya memimpin tim dan menghubungkan tampilan aplikasi dengan server.',
   },
   {
     name: 'Rainer',
-    photo: '/images/team/rainer.webp',
+    photo: '/images/team/rainer-portrait.webp',
     role: 'Wakil Ketua · Frontend',
-    focus:
-      'Mendampingi ketua dan membangun antarmuka yang nyaman digunakan di berbagai layar.',
+    focus: 'Saya memastikan website nyaman dipakai di ponsel dan laptop.',
   },
   {
     name: 'Bima',
-    photo: '/images/team/bima.webp',
+    photo: '/images/team/bima-portrait.webp',
     role: 'UI/UX · Kreatif',
-    focus:
-      'Merancang alur pengguna dan mengembangkan konsep visual untuk setiap proyek.',
+    focus: 'Saya merancang alur, warna, dan gaya visual tiap proyek.',
   },
   {
     name: 'Kiandra',
-    photo: '/images/team/kiandra.webp',
+    photo: '/images/team/kiandra-portrait.webp',
     role: 'Backend · Keamanan',
-    focus: 'Mengelola server, basis data, dan keamanan akses aplikasi.',
+    focus: 'Saya menjaga server, data, dan akses pengguna tetap aman.',
   },
   {
     name: 'Fakhri',
-    photo: '/images/team/fakhri.webp',
+    photo: '/images/team/fakhri-portrait.webp',
     role: 'Bendahara · UI/UX',
-    focus:
-      'Mengelola kas tim serta merancang tampilan dan pengalaman pengguna.',
+    focus: 'Saya mengelola kas tim dan merancang tampilan aplikasi.',
   },
 ];
 

@@ -1,6 +1,5 @@
 /* ---------- Shared surfaces ---------- */
 .service-card,
-.about-principles article,
 .support-stages li,
 .contact-form,
 .contact-context {
@@ -171,8 +170,7 @@
   object-fit: cover;
 }
 .studio,
-.process,
-.about-page .support-intro {
+.process {
   isolation: isolate;
 }
 .studio-media,
@@ -582,44 +580,6 @@ details[open] .faq-indicator::after {
 .support-intro h1 {
   max-width: min(18ch, 100%);
 }
-.about-page .support-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-  align-items: center;
-  gap: clamp(32px, 6vw, 80px);
-}
-.about-intro-copy {
-  display: grid;
-  gap: 24px;
-  justify-items: start;
-}
-.about-intro-copy h1 {
-  margin: 0;
-}
-.about-intro-copy > p:not(.eyebrow) {
-  margin: 0;
-  max-width: 40ch;
-  font-size: var(--text-body);
-}
-.about-team-photo {
-  width: 100%;
-  max-width: 360px;
-  justify-self: end;
-}
-.about-team-photo img {
-  display: block;
-  height: auto;
-  aspect-ratio: 3 / 4;
-}
-@media (max-width: 760px) {
-  .about-page .support-intro {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .about-team-photo {
-    width: 84%;
-    justify-self: center;
-  }
-}
 .support-jump-links {
   display: flex;
   flex-wrap: wrap;
@@ -693,8 +653,7 @@ details[open] .faq-indicator::after {
   border-radius: 50%;
   background: var(--color-brand-blue-strong);
 }
-.support-stages,
-.about-principles {
+.support-stages {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
@@ -702,8 +661,7 @@ details[open] .faq-indicator::after {
   padding: 0;
   list-style: none;
 }
-.support-stages li,
-.about-principles article {
+.support-stages li {
   display: grid;
   align-content: start;
   gap: 12px;
@@ -711,96 +669,153 @@ details[open] .faq-indicator::after {
 }
 
 /* ---------- Team ---------- */
+.about-intro,
+.about-method-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 88px);
+}
+.about-intro {
+  align-items: end;
+  padding-bottom: clamp(36px, 5vw, 72px);
+}
+.about-intro h1 {
+  max-width: 13ch;
+  margin-bottom: 0;
+}
+.about-intro > p {
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+.team-section {
+  container-type: inline-size;
+  padding-bottom: var(--space-section);
+}
 .member-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.member-card {
-  display: grid;
-  align-content: start;
-  padding: 8px;
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-3);
-  background: var(--color-surface);
-}
-.member-card.is-lead {
-  background: var(--color-text);
-  color: var(--color-surface);
-  border-color: transparent;
+  text-align: center;
+  background: url('/images/titik/jejak.webp') top center / 100% 20cqw no-repeat;
 }
 .member-photo {
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-2);
-  background: var(--color-surface-alt);
+  aspect-ratio: 1 / 1;
+  border-bottom: 1px solid var(--color-divider);
 }
 .member-photo img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: scale(1.55);
-  transform-origin: 50% 54%;
+  object-fit: contain;
+  transform: scale(1.06);
+  transform-origin: center top;
+  transition: transform 0.45s var(--ease);
 }
 .member-info {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  padding: 20px 12px 16px;
+  padding: 22px 10px 0;
 }
-.member-card h3 {
-  font-size: 1.5rem;
+.member-card h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  letter-spacing: -0.045em;
 }
-.member-roles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.member-roles li {
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: #eaf2fc;
+.member-role {
   color: var(--color-brand-blue-strong);
-  font-size: var(--text-label);
-  font-weight: 600;
-}
-.is-lead .member-roles li {
-  background: #294767;
-  color: var(--color-surface);
+  font-weight: 650;
+  font-size: 1rem;
+  margin-block: 4px 12px;
 }
 .member-focus {
   font-size: var(--text-small);
-  color: var(--color-text-muted);
+  text-wrap: pretty;
 }
-.is-lead .member-focus {
-  color: var(--color-on-dark-muted);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .member-card:hover img {
+    transform: scale(1.12);
+  }
 }
-@media (max-width: 1100px) {
+.about-method {
+  background: #e8f1fc;
+}
+.about-method-inner {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  isolation: isolate;
+}
+.about-team-photo {
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+  rotate: -3deg;
+}
+.about-team-photo img {
+  display: block;
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+.about-principles article {
+  padding-block: 20px;
+  border-top: 1px solid #b7cbe2;
+}
+.about-principles h3 {
+  margin-bottom: 8px;
+}
+@media (max-width: 980px) {
+  .about-intro h1 {
+    font-size: clamp(2.75rem, 6vw, 3.75rem);
+  }
   .member-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 40px;
+    background-size: 100% 33.33cqw;
   }
-  .member-card.is-lead {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
+  .member-card {
+    grid-column: span 2;
   }
-  .is-lead .member-info {
-    padding: 24px;
+  .member-card:nth-child(4) {
+    grid-column: 2 / span 2;
   }
 }
-@media (max-width: 600px) {
-  .member-grid,
-  .member-card.is-lead {
+@media (max-width: 760px) {
+  .about-intro,
+  .about-method-inner {
     grid-template-columns: minmax(0, 1fr);
   }
-  .is-lead .member-info {
-    padding: 20px 12px 16px;
+  .about-team-photo {
+    width: 86%;
+    max-width: 320px;
+  }
+}
+@media (max-width: 640px) {
+  .member-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    text-align: left;
+    background: none;
+  }
+  .member-card,
+  .member-card:nth-child(4) {
+    grid-column: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    align-items: center;
+    gap: 16px;
+  }
+  .member-photo {
+    background: url('/images/titik/jejak.webp') center / cover no-repeat;
+  }
+  .member-info {
+    padding: 0;
+  }
+  .member-role {
+    font-size: var(--text-small);
+    margin-bottom: 6px;
+  }
+  .member-focus {
+    font-size: 0.875rem;
+    line-height: 1.45;
   }
 }
 
