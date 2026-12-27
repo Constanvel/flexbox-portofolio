@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import ProjectDialog from './components/ProjectDialog';
 import Home from './pages/Home';
 import Work from './pages/Work';
+import works from './data/works';
 import Services from './pages/Services';
 import About from './pages/About';
 import Contact from './pages/Contact';
@@ -30,7 +31,7 @@ const meta = {
   ],
   '/karya': [
     'Karya kami',
-    'Website yang sudah kami bangun: SMK Telkom Purwokerto, SAGARA, Menfess Spenthree, FlexBoard, dan FlexKas.',
+    `Proyek FlexBox Studio: ${works.map((work) => work.name).join(', ')}.`,
   ],
   '/layanan': [
     'Layanan & cara kerja',

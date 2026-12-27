@@ -134,7 +134,7 @@ test('each page sets its own description, canonical URL and share tags', async (
   await expect(page).toHaveTitle('Karya kami — FlexBox Studio');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    /SMK Telkom Purwokerto, SAGARA/,
+    /SMK Telkom Purwokerto, Pijarumi, SakuPintar, EcoCity, Website MPK, AbsensiPro/,
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
