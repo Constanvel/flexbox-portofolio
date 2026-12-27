@@ -2,7 +2,6 @@
 .service-card,
 .about-principles article,
 .support-stages li,
-.service-editorial-row,
 .contact-form,
 .contact-context {
   border-radius: var(--radius-3);
@@ -14,7 +13,7 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
-  color: var(--color-text-muted);
+  color: var(--color-brand-blue-strong);
 }
 
 /* ---------- Hero ---------- */
@@ -438,9 +437,61 @@ details[open] .faq-indicator::after {
   max-width: 18ch;
 }
 
+/* Keep the halftone outside the text column. Crop instead of shrinking
+   the dots to fit a narrow screen. */
+.blueprint-intro,
+.about-page .support-intro {
+  position: relative;
+  isolation: isolate;
+}
+.blueprint-intro::before,
+.about-page .support-intro::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--blueprint);
+}
+.blueprint-intro::before {
+  right: var(--space-gutter);
+  top: clamp(126px, 11vw, 164px);
+  width: 36%;
+  height: clamp(210px, 21vw, 300px);
+  background-size: 148% auto;
+  background-position: 70% 30%;
+  mask-image: radial-gradient(ellipse 52% 50%, black 55%, transparent);
+}
+@media (min-width: 961px) {
+  .blueprint-intro > :is(h1, p, .work-description, .support-jump-links) {
+    max-width: min(60%, 48rem);
+  }
+  .work-intro h1 {
+    font-size: clamp(4.25rem, 6vw, 6.25rem);
+  }
+}
+@media (max-width: 960px) {
+  .blueprint-intro::before {
+    width: min(34%, 210px);
+    height: 76px;
+    top: 94px;
+    background-size: 400px auto;
+    background-position: 76% 40%;
+    opacity: 0.85;
+  }
+  .blueprint-intro .eyebrow {
+    max-width: 61%;
+  }
+}
+
 /* ---------- Support pages ---------- */
 .support-intro h1 {
-  max-width: 18ch;
+  max-width: min(18ch, 100%);
+}
+.about-page .support-intro::before {
+  aspect-ratio: 12 / 7;
+  bottom: 8%;
+  right: 0;
+  width: min(48%, 560px);
 }
 .about-page .support-intro {
   display: grid;
@@ -475,7 +526,12 @@ details[open] .faq-indicator::after {
   .about-page .support-intro {
     grid-template-columns: minmax(0, 1fr);
   }
+  .about-page .support-intro::before {
+    bottom: 14%;
+    width: 100%;
+  }
   .about-team-photo {
+    width: 84%;
     justify-self: center;
   }
 }
@@ -500,16 +556,19 @@ details[open] .faq-indicator::after {
 .support-note {
   font-size: var(--text-small);
 }
+.services-page #layanan {
+  padding-top: 24px;
+}
 .service-editorial-list {
   display: grid;
-  gap: 16px;
+  border-top: 2px solid var(--color-text);
 }
 .service-editorial-row {
   display: grid;
   grid-template-columns: 80px 1fr 1.2fr;
   gap: 32px;
-  padding: clamp(24px, 3vw, 40px);
-  border: 1px solid var(--color-divider);
+  padding-block: clamp(28px, 4vw, 56px);
+  border-bottom: 1px solid var(--color-divider);
 }
 .service-editorial-heading h2 {
   margin-bottom: 12px;
@@ -542,7 +601,8 @@ details[open] .faq-indicator::after {
   top: 0.6em;
   width: 8px;
   height: 8px;
-  background: var(--color-text);
+  border-radius: 50%;
+  background: var(--color-brand-blue-strong);
 }
 .support-stages,
 .about-principles {
@@ -689,7 +749,7 @@ details[open] .faq-indicator::after {
   display: grid;
   gap: 16px;
   padding: 32px;
-  background: var(--color-surface-alt);
+  background: #dfedfa;
 }
 .contact-context ul {
   display: grid;
@@ -749,6 +809,7 @@ details[open] .faq-indicator::after {
   justify-items: start;
   padding: 32px;
   border: 1px solid var(--color-divider);
+  border-top: 5px solid var(--color-brand-blue-strong);
 }
 .contact-field {
   display: grid;
@@ -775,14 +836,12 @@ details[open] .faq-indicator::after {
 }
 
 /* ---------- Work & 404 ---------- */
-.work-description {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 32px;
+.work-description p {
+  max-width: 48ch;
+  font-size: 1.1875rem;
 }
 .not-found {
-  padding-top: clamp(140px, 18vw, 220px);
+  padding-top: clamp(132px, 12vw, 180px);
 }
 .not-found h1 {
   margin-block: 20px 24px;

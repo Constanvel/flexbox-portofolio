@@ -4,12 +4,15 @@ import '../pages.css';
 export default function Services() {
   return (
     <div className="support-page services-page">
-      <header className="container page-intro support-intro" data-reveal>
+      <header
+        className="container page-intro support-intro blueprint-intro"
+        data-reveal
+      >
         <p className="eyebrow">Layanan</p>
         <h1>{titles.services}</h1>
         <p>
-          Mulai dari informasi yang perlu diketahui pelanggan Anda. Pilih
-          kebutuhan yang paling dekat, lalu kita tentukan lingkupnya bersama.
+          Butuh website baru, katalog produk, atau perbaikan website lama? Lihat
+          apa saja yang kami kerjakan untuk setiap layanan.
         </p>
         <nav className="support-jump-links" aria-label="Bagian layanan">
           <a className="text-link" href="#layanan">

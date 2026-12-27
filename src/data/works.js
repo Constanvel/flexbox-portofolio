@@ -70,7 +70,7 @@ export const works = [
     url: 'https://flexboard-zeta.vercel.app/',
     image: 'flexboard',
     summary:
-      'Workspace internal tim Flexbox untuk membagi tugas, memantau progres, dan melihat aktivitas anggota.',
+      'Workspace internal tim FlexBox untuk membagi tugas, memantau progres, dan melihat aktivitas anggota.',
     context:
       'Tim butuh satu tempat untuk melihat siapa mengerjakan apa. Leader mengatur tugas, anggota mengerjakan checklist sesuai izinnya.',
     features: [
@@ -89,7 +89,7 @@ export const works = [
     url: 'https://kas.flexboxstudio.site/',
     image: 'kas',
     summary:
-      'Pencatatan kas dan iuran tim Flexbox. Satu tim, satu kas, dan semua anggota bisa memeriksanya.',
+      'Pencatatan kas dan iuran tim FlexBox. Satu tim, satu kas, dan semua anggota bisa memeriksanya.',
     context:
       'Iuran dan pengeluaran tim perlu tercatat terbuka, supaya anggota bisa mengecek status iurannya tanpa harus bertanya ke bendahara.',
     features: [

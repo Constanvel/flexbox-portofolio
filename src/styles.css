@@ -26,11 +26,10 @@
   --color-control-border: #656b78;
   --color-accent: #4288c8;
   --color-accent-hover: #5b9bd5;
-  --color-brand-blue: var(--color-brand-blue-strong);
   --color-brand-blue-strong: #235d98;
   --color-on-accent: #17191d;
-  --color-accent-text: #235d98;
-  --color-focus-ring: #235d98;
+  --color-accent-text: var(--color-brand-blue-strong);
+  --color-focus-ring: var(--color-brand-blue-strong);
   /* Derived roles for dark card, footer and scrim. */
   --color-text-hover: #2c303a;
   --color-on-dark-muted: #c6cbd5;
@@ -458,14 +457,14 @@ button {
 
 /* ---------- Section heading ---------- */
 .page-intro {
-  padding-top: clamp(140px, 18vw, 220px);
+  padding-top: clamp(132px, 12vw, 180px);
   padding-bottom: 48px;
 }
 .page-intro h1 {
-  margin-block: 20px 24px;
+  margin-block: 16px 24px;
   max-width: 16ch;
 }
-.page-intro > p {
+.page-intro > p:not(.eyebrow) {
   font-size: 1.1875rem;
 }
 .section-heading {
@@ -508,8 +507,8 @@ button {
   cursor: pointer;
 }
 .flex-toggle button[aria-pressed='true'] {
-  border-color: var(--color-text);
-  background: var(--color-text);
+  border-color: var(--color-brand-blue-strong);
+  background: var(--color-brand-blue-strong);
   color: var(--color-surface);
 }
 .project-flex {
@@ -527,6 +526,20 @@ button {
 }
 .project-flex[data-layout='wrap'] .is-featured {
   flex-basis: 100%;
+}
+@media (min-width: 861px) {
+  .project-flex[data-layout='wrap'] .is-featured .project-open {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    padding: 16px;
+  }
+  .project-flex[data-layout='wrap'] .is-featured .project-card-title {
+    font-size: clamp(1.875rem, 3vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
 }
 .project-flex[data-layout='row'] {
   overflow-x: auto;
@@ -656,6 +669,8 @@ button {
   gap: 12px 24px;
 }
 .study-top {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-divider);
   flex-wrap: nowrap;
   align-items: flex-start;
 }

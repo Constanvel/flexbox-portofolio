@@ -99,7 +99,7 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
   const opened = new URL(await page.evaluate(() => window.openedUrl));
   expect(opened.origin + opened.pathname).toBe('https://wa.me/6285136971361');
   expect(opened.searchParams.get('text')).toBe(
-    'Halo Flexbox, saya Pengunjung demo.\n\nKatalog usaha lokal.',
+    'Halo FlexBox, saya Pengunjung demo.\n\nKatalog usaha lokal.',
   );
   expect(externalFonts).toEqual([]);
   expect(writes).toEqual([]);
