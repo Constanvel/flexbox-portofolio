@@ -5,9 +5,7 @@ test('study preview switches sizes and card cutout responds to hover', async ({
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/karya');
-  const card = page
-    .getByRole('button', { name: /^Lihat studi desain/ })
-    .first();
+  const card = page.getByRole('button', { name: /^Lihat karya/ }).first();
   await card.hover();
   await expect(card.locator('.project-cutout')).not.toHaveCSS(
     'transform',
@@ -15,7 +13,7 @@ test('study preview switches sizes and card cutout responds to hover', async ({
   );
   await card.click();
   const dialog = page.getByRole('dialog', {
-    name: 'Profil bisnis usaha lokal',
+    name: 'SMK Telkom Purwokerto',
   });
   const frame = dialog.locator('.responsive-preview-frame');
   await dialog.getByRole('button', { name: 'Mobile', exact: true }).click();
@@ -84,12 +82,16 @@ test('karya flex toggle re-flows the gallery and keeps one option pressed', asyn
   const gallery = page.getByRole('region', { name: 'Karya', exact: true });
   const toggle = page.getByRole('group', { name: 'Tata letak karya' });
   await expect(gallery).toHaveAttribute('data-layout', 'wrap');
-  for (const value of ['row', 'column', 'wrap']) {
-    await toggle.getByRole('button', { name: new RegExp(value) }).click();
+  for (const [value, label] of [
+    ['row', 'Baris'],
+    ['column', 'Daftar'],
+    ['wrap', 'Grid'],
+  ]) {
+    await toggle.getByRole('button', { name: label, exact: true }).click();
     await expect(gallery).toHaveAttribute('data-layout', value);
     await expect(toggle.getByRole('button', { pressed: true })).toHaveCount(1);
   }
-  await expect(
-    page.getByRole('button', { name: /^Lihat studi desain/ }),
-  ).toHaveCount(3);
+  await expect(page.getByRole('button', { name: /^Lihat karya/ })).toHaveCount(
+    5,
+  );
 });

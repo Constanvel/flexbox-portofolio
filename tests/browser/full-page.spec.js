@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const routes = [
-  ['/', /Website yang jelas\s*untuk usaha Anda\./],
+  ['/', /Website untuk\s*usaha dan sekolah\./],
   ['/karya', 'Karya kami.'],
   ['/layanan', 'Layanan yang jelas, hasil yang terukur.'],
   ['/tentang', 'Tim kecil, kerja yang rapi.'],
@@ -70,6 +70,9 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
   await page.getByRole('link', { name: 'Bahas website bisnis' }).click();
   await expect(page).toHaveURL('/kontak');
   await expect(
+    page.getByRole('link', { name: 'Chat langsung di WhatsApp' }),
+  ).toHaveAttribute('href', 'https://wa.me/6285136971361');
+  await expect(
     page.getByRole('link', { name: '0851-3697-1361' }),
   ).toHaveAttribute('href', 'https://wa.me/6285136971361');
   await expect(
@@ -131,7 +134,7 @@ test('each page sets its own description, canonical URL and share tags', async (
   await expect(page).toHaveTitle('Karya kami — FlexBox Studio');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    /SAGARA, SMK Telkom Purwokerto/,
+    /SMK Telkom Purwokerto, SAGARA/,
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',

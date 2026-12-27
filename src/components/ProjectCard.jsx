@@ -1,8 +1,5 @@
-import ProjectPreview from './previews/ProjectPreview';
 import { Arrow } from './Button';
 export default function ProjectCard({ project, onOpen, featured = false }) {
-  const live = Boolean(project.url);
-  const action = live ? 'Lihat karya' : 'Lihat studi desain';
   return (
     <article
       className={`project-card ${featured ? 'is-featured' : ''}`}
@@ -11,21 +8,17 @@ export default function ProjectCard({ project, onOpen, featured = false }) {
       <button
         className="project-open"
         onClick={(event) => onOpen(project, event.currentTarget)}
-        aria-label={`${action} ${project.name}`}
+        aria-label={`Lihat karya ${project.name}`}
       >
         <span className="project-image">
-          {live ? (
-            <img
-              className="project-shot"
-              src={`/images/works/${project.image}.webp`}
-              alt=""
-              width="1200"
-              height="750"
-              loading="lazy"
-            />
-          ) : (
-            <ProjectPreview project={project} />
-          )}
+          <img
+            className="project-shot"
+            src={`/images/works/${project.image}.webp`}
+            alt=""
+            width="1200"
+            height="750"
+            loading="lazy"
+          />
           <span className="project-cutout">
             <Arrow />
           </span>
@@ -38,7 +31,7 @@ export default function ProjectCard({ project, onOpen, featured = false }) {
           <span className="project-card-title">{project.name}</span>
           <span className="project-summary">{project.summary}</span>
           <span className="text-link">
-            {action} <Arrow />
+            Lihat karya <Arrow />
           </span>
         </span>
       </button>

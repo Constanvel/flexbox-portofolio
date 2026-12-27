@@ -102,57 +102,6 @@
   overflow: hidden;
   background: var(--color-surface);
 }
-/* Annotated mockup: numbered pins match the Fig. notes below. */
-.fig-pin {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--color-surface);
-  border-radius: 50%;
-  background: var(--color-brand-blue-strong);
-  color: var(--color-surface);
-  font: 700 0.75rem/1 var(--font-primary);
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 2px 8px rgba(23, 25, 29, 0.22);
-  transform: translate(-50%, -50%);
-}
-.fig-title {
-  display: block;
-  font-weight: 600;
-  color: var(--color-text);
-}
-.fig-notes {
-  display: grid;
-  gap: 8px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: fig;
-}
-.fig-notes li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  line-height: 1.45;
-  color: var(--color-text-muted);
-  counter-increment: fig;
-}
-.fig-notes li::before {
-  content: counter(fig);
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 19px;
-  height: 19px;
-  margin-top: 2px;
-  border-radius: 50%;
-  background: var(--color-brand-blue-strong);
-  color: var(--color-surface);
-  font: 700 0.6875rem/1 var(--font-primary);
-  font-variant-numeric: tabular-nums;
-}
 .device-phone {
   position: absolute;
   right: 0;
@@ -169,6 +118,12 @@
 .device-phone .project-shot {
   aspect-ratio: 0.5;
   border-radius: 17px;
+}
+.hero-visual button.text-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
 }
 .hero-visual figcaption {
   margin-top: 18px;
@@ -247,7 +202,7 @@
 /* ---------- Services ---------- */
 .service-cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 .service-card {
@@ -263,35 +218,26 @@
   margin-top: auto;
   padding-top: 48px;
 }
-.service-card-dark {
-  border-color: var(--color-text);
-  background: var(--color-text);
-  color: var(--color-surface);
-  transform: rotate(4deg);
-  transition: transform 0.35s var(--ease);
-}
-.service-card-dark p,
-.service-card-dark .service-number {
-  color: var(--color-on-dark-muted);
-}
-@media (hover: hover) and (pointer: fine) {
-  .service-card-dark:hover {
-    transform: rotate(0deg);
-  }
+.service-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 28px;
 }
 
-/* ---------- Explorations (the one yellow surface) ---------- */
-.explorations {
+/* ---------- Karya ---------- */
+.home-work {
   padding-block: var(--space-section);
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
-.explorations .text-link,
-.explorations .label,
-.explorations .label[data-index]::before {
+.home-work .text-link,
+.home-work .label,
+.home-work .label[data-index]::before {
   color: var(--color-on-accent);
 }
-.explorations .section-heading h2 {
+.home-work .section-heading h2 {
   margin-bottom: 16px;
 }
 .project-fan {
@@ -754,9 +700,17 @@ details[open] .faq-indicator::after {
 }
 
 /* ---------- Contact ---------- */
+.contact-page .page-intro {
+  padding-top: clamp(120px, 11vw, 164px);
+  padding-bottom: 32px;
+}
+.contact-page .page-intro .button {
+  margin-top: 20px;
+  white-space: normal;
+}
 .contact-layout {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  grid-template-columns: 1.3fr 1fr;
   gap: 24px;
   align-items: start;
   padding-top: 0;
@@ -767,21 +721,15 @@ details[open] .faq-indicator::after {
   padding: 32px;
   background: var(--color-surface-alt);
 }
-.contact-context h2 {
-  font-size: 2rem;
-}
 .contact-context ul {
   display: grid;
   gap: 8px;
   margin: 0;
-  padding-left: 20px;
   color: var(--color-text-muted);
-}
-.contact-context .contact-channels ul {
   padding: 0;
   list-style: none;
 }
-.contact-channels h3 {
+.contact-channels h2 {
   margin-bottom: 8px;
   font-size: 1rem;
 }
@@ -821,6 +769,10 @@ details[open] .faq-indicator::after {
   display: grid;
   gap: 24px;
 }
+.contact-form h2 {
+  font-size: 1.5rem;
+  margin-bottom: -12px;
+}
 .contact-form {
   display: grid;
   gap: 24px;
@@ -853,31 +805,11 @@ details[open] .faq-indicator::after {
 }
 
 /* ---------- Work & 404 ---------- */
-.work-studies {
-  margin-top: var(--space-section);
-}
-@media (min-width: 761px) {
-  .work-studies .project-flex .project-card {
-    flex: 1 1 calc(33.333% - 16px);
-  }
-  .work-studies .project-summary {
-    display: none;
-  }
-}
 .work-description {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 32px;
-}
-.concept-note {
-  display: inline-block;
-  padding: 4px 12px;
-  border: 1px solid var(--color-control-border);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-label);
-  font-weight: 500;
-  color: var(--color-text);
 }
 .not-found {
   padding-top: clamp(140px, 18vw, 220px);
@@ -887,9 +819,6 @@ details[open] .faq-indicator::after {
 }
 
 @media (max-width: 1023px) {
-  .service-cards {
-    grid-template-columns: 1fr 1fr;
-  }
   .studio,
   .process {
     grid-template-columns: 1fr;
@@ -899,12 +828,31 @@ details[open] .faq-indicator::after {
   }
 }
 @media (max-width: 860px) {
+  .contact-form,
+  .contact-context {
+    padding: 20px;
+  }
   .service-editorial-row,
   .support-faq,
   .home-faq,
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+  .service-cards {
+    grid-template-columns: 1fr;
+  }
+  .service-card {
+    min-height: 0;
+    padding: 22px;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+  }
+  .service-card h3 {
+    padding-top: 0;
+  }
+  .service-card p {
+    grid-column: 2;
   }
   .project-fan {
     grid-template-columns: 1fr;
@@ -919,12 +867,26 @@ details[open] .faq-indicator::after {
   }
 }
 @media (max-width: 560px) {
+  .hero-inner {
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+  .hero-copy {
+    gap: 20px;
+  }
+  .hero-foot {
+    gap: 20px;
+    padding-top: 18px;
+  }
+  .hero-foot p {
+    font-size: 1rem;
+  }
   .hero-visual {
     padding: 0;
   }
   .hero-devices {
     position: relative;
-    padding: 0 4% 16% 0;
+    padding: 0 4% 12% 0;
   }
   .device-phone {
     width: 104px;
@@ -938,15 +900,6 @@ details[open] .faq-indicator::after {
   }
   .hero-visual figcaption {
     margin-top: 16px;
-    padding-right: 0;
-  }
-  .service-cards {
-    grid-template-columns: 1fr;
-  }
-  .service-card {
-    min-height: 0;
-  }
-  .service-card-dark {
-    transform: rotate(2deg);
+    padding-right: 110px;
   }
 }
