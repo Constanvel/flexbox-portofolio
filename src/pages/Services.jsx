@@ -1,3 +1,4 @@
+import DotArt from '../components/DotArt';
 import { services, stages, questions, titles } from '../data/content';
 import '../pages.css';
 
@@ -42,6 +43,7 @@ export default function Services() {
               <div className="service-editorial-heading">
                 <h2>{service.title}</h2>
                 <p>{service.audience}</p>
+                <DotArt name={service.art} />
               </div>
               <div className="service-editorial-detail">
                 <p>{service.need}</p>

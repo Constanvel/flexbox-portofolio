@@ -2,6 +2,7 @@ export const services = [
   {
     number: '01',
     title: 'Website bisnis',
+    art: 'bisnis',
     audience:
       'Untuk usaha jasa dan bisnis yang ingin lebih mudah dikenali dan dihubungi.',
     need: 'Calon pelanggan perlu memahami apa yang Anda tawarkan, siapa yang Anda bantu, dan cara menghubungi Anda.',
@@ -16,6 +17,7 @@ export const services = [
   {
     number: '02',
     title: 'Katalog produk',
+    art: 'katalog',
     audience:
       'Untuk usaha yang ingin menampilkan pilihan produk dalam satu tempat yang rapi.',
     need: 'Pelanggan perlu melihat produk, membaca detailnya, lalu menanyakan ketersediaan tanpa mencari informasi di banyak tempat.',
@@ -30,6 +32,7 @@ export const services = [
   {
     number: '03',
     title: 'Pembaruan website',
+    art: 'pembaruan',
     audience:
       'Untuk pemilik website yang isinya sudah berubah atau tampilannya sulit digunakan.',
     need: 'Website Anda perlu mencerminkan kondisi usaha saat ini dan tetap nyaman dibuka melalui ponsel.',
