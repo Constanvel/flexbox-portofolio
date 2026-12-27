@@ -505,8 +505,6 @@ button {
   .project-flex .project-card:nth-child(3) {
     grid-column: span 3;
   }
-}
-@media (min-width: 1024px) {
   .project-flex .is-featured .project-open {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -515,6 +513,7 @@ button {
     padding: 16px;
   }
   .project-flex .is-featured .project-meta {
+    align-self: center;
     padding: 0;
   }
   .project-flex .is-featured .project-card-title {
