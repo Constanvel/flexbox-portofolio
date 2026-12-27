@@ -9,7 +9,7 @@ export default function ProjectCard({ project, onOpen, featured = false }) {
         className="project-open"
         aria-haspopup="dialog"
         onClick={(event) => onOpen(project, event.currentTarget)}
-        aria-label={`Lihat karya ${project.name}`}
+        aria-label={[`Lihat karya ${project.name}`, project.status].filter(Boolean).join(', ')}
       >
         <span className="project-image">
           {project.image ? (
