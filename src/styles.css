@@ -332,7 +332,7 @@ button {
 .header nav {
   display: flex;
   gap: 4px;
-  margin-left: auto;
+  margin-inline: auto;
 }
 .header nav a {
   display: inline-flex;
@@ -346,13 +346,14 @@ button {
   font-weight: 500;
 }
 .header nav a[aria-current='page'] {
-  color: var(--color-accent-text);
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  color: var(--color-brand-blue-strong);
+  background: #eaf2fc;
+  font-weight: 700;
 }
 @media (hover: hover) and (pointer: fine) {
-  .header nav a:hover {
+  .header nav a:not([aria-current]):hover {
     color: var(--color-text);
+    background: var(--color-canvas);
   }
 }
 .header .button {
@@ -443,15 +444,42 @@ button {
 @media (max-width: 1023px) {
   .nav-inner {
     width: 100%;
+    gap: 8px;
+    padding-left: 14px;
   }
-  .header nav,
+  .header nav a:nth-child(n + 3),
   .header .button {
     display: none;
   }
   .menu-trigger {
     display: inline-flex;
+    margin-left: 0;
     align-items: center;
     gap: 8px;
+  }
+}
+@media (max-width: 540px) {
+  .nav-inner {
+    gap: 4px;
+    padding: 6px 7px 6px 12px;
+  }
+  .brand span {
+    display: none;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .header nav {
+    gap: 0;
+  }
+  .header nav a,
+  .menu-trigger {
+    font-size: 0.875rem;
+    padding-inline: 9px;
+  }
+  .menu-trigger {
+    gap: 4px;
   }
 }
 

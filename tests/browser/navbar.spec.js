@@ -53,7 +53,7 @@ test('navbar compacts after 120px and hides after 400px with a 10px directional 
   await expect(header).not.toHaveClass(/is-scrolled|is-hidden/);
 });
 
-for (const width of [768, 1023, 1024]) {
+for (const width of [320, 768, 1023, 1024]) {
   test(`navigation uses the appropriate layout at ${width}px`, async ({
     page,
   }) => {
@@ -65,9 +65,21 @@ for (const width of [768, 1023, 1024]) {
       name: 'Navigasi utama',
       exact: true,
     });
+    await expect(navigation.getByRole('link')).toHaveText(
+      width < 1024
+        ? ['Beranda', 'Karya']
+        : ['Beranda', 'Karya', 'Layanan', 'Tentang'],
+    );
+    const home = navigation.getByRole('link', { name: 'Beranda', exact: true });
+    const work = navigation.getByRole('link', { name: 'Karya', exact: true });
+    await expect(home).toHaveAttribute('aria-current', 'page');
+    await work.click();
+    await expect(page).toHaveURL('/karya');
+    await expect(work).toHaveAttribute('aria-current', 'page');
+    await home.click();
+    await expect(page).toHaveURL('/');
     if (width < 1024) {
       await expect(trigger).toBeVisible();
-      await expect(navigation).not.toBeVisible();
       await trigger.click();
       await page
         .getByRole('dialog')
@@ -78,15 +90,6 @@ for (const width of [768, 1023, 1024]) {
     } else {
       await expect(trigger).not.toBeVisible();
       await expect(navigation).toBeVisible();
-      await navigation
-        .getByRole('link', { name: 'Karya', exact: true })
-        .click();
-      await expect(page).toHaveURL('/karya');
-      await expect(
-        page
-          .getByRole('navigation', { name: 'Navigasi utama', exact: true })
-          .getByRole('link', { name: 'Karya', exact: true }),
-      ).toHaveAttribute('aria-current', 'page');
     }
   });
 }

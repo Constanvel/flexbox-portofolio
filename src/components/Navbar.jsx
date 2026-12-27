@@ -19,7 +19,7 @@ export function Brand() {
         height="26"
         aria-hidden="true"
       />
-      FlexBox
+      <span>FlexBox</span>
     </a>
   );
 }
@@ -36,7 +36,7 @@ export default function Navbar({ pathname, open, setOpen }) {
         <div className="nav-inner">
           <Brand />
           <nav aria-label="Navigasi utama">
-            {navigation.slice(1, 4).map(([href, label]) => (
+            {navigation.slice(0, -1).map(([href, label]) => (
               <a
                 key={href}
                 href={href}
