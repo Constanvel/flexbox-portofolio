@@ -74,24 +74,8 @@ test('mobile menu animates without overriding reduced motion', async ({
   await expect(menu).toHaveCSS('opacity', '1');
 });
 
-test('karya flex toggle re-flows the gallery and keeps one option pressed', async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('Karya shows the gallery without layout controls', async ({ page }) => {
   await page.goto('/karya');
-  const gallery = page.getByRole('region', { name: 'Karya', exact: true });
-  const toggle = page.getByRole('group', { name: 'Tata letak karya' });
-  await expect(gallery).toHaveAttribute('data-layout', 'wrap');
-  for (const [value, label] of [
-    ['row', 'Baris'],
-    ['column', 'Daftar'],
-    ['wrap', 'Grid'],
-  ]) {
-    await toggle.getByRole('button', { name: label, exact: true }).click();
-    await expect(gallery).toHaveAttribute('data-layout', value);
-    await expect(toggle.getByRole('button', { pressed: true })).toHaveCount(1);
-  }
-  await expect(page.getByRole('button', { name: /^Lihat karya/ })).toHaveCount(
-    5,
-  );
+  await expect(page.getByRole('group', { name: 'Tata letak karya' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Karya' })).toBeVisible();
 });
