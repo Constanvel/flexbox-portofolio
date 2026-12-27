@@ -59,23 +59,21 @@ export const works = [
     ],
   },
   {
-    id: 'flexboard',
+    id: 'ecocity',
     code: 'WEB-04',
-    name: 'FlexBoard',
-    type: 'Aplikasi internal tim',
-    url: 'https://flexboard-zeta.vercel.app/',
-    image: 'flexboard',
+    name: 'EcoCity',
+    type: 'Edukasi lingkungan',
+    url: 'https://eco-city-one.vercel.app/#/learn',
+    image: 'ecocity',
     summary:
-      'Workspace internal tim FlexBox untuk membagi tugas, memantau progres, dan melihat aktivitas anggota.',
+      'Pelajari cara memilah sampah, praktikkan 3R, dan temukan lokasi daur ulang.',
     context:
-      'Tim butuh satu tempat untuk melihat siapa mengerjakan apa. Leader mengatur tugas, anggota mengerjakan checklist sesuai izinnya.',
+      'EcoCity menghubungkan materi tentang sampah dengan pilihan yang bisa dilakukan sehari-hari, dari mengurangi sampah hingga mencari bank sampah.',
     features: [
-      'Beranda dengan ringkasan tugas bersama dan akumulasi progres',
-      'Halaman Tugas Kami, Progres Tim, Anggota, dan Aktivitas',
-      'Pencarian tugas berdasarkan judul atau deskripsi',
-      'Hak akses berbeda untuk leader dan anggota',
+      'Jalur belajar tentang jenis sampah dan cara memilahnya',
+      'Latihan mengurangi, menggunakan kembali, dan mendaur ulang sampah',
+      'Pencarian lokasi bank sampah',
     ],
-    stack: ['Vite'],
   },
   {
     id: 'kas',
