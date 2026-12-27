@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/:page(karya|layanan|tentang|kontak)",
+      "destination": "/:page.html"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

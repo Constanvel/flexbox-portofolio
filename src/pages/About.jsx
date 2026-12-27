@@ -21,12 +21,13 @@ export default function About() {
     <div className="support-page about-page">
       <header className="container page-intro support-intro" data-reveal>
         <div className="about-intro-copy">
-          <p className="eyebrow">Tentang FlexBox</p>
+          <p className="eyebrow">Tentang FlexBox Studio</p>
           <h1>{titles.about}</h1>
           <p>
-            Kami tim pengembang website yang fokus membantu UMKM dan usaha lokal
-            tampil profesional di internet—dari struktur konten sampai website
-            yang siap dipakai pelanggan.
+            Kami berlima merancang dan mengembangkan website untuk bisnis,
+            sekolah, dan lembaga pendidikan. Karya kami mencakup website SMK
+            Telkom Purwokerto, aplikasi belajar Pijarumi, dan sistem absensi
+            karyawan AbsensiPro.
           </p>
         </div>
         <figure className="media-card about-team-photo" data-reveal="media">
