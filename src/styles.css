@@ -509,10 +509,13 @@ button {
 @media (min-width: 1024px) {
   .project-flex .is-featured .project-open {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: clamp(24px, 4vw, 56px);
     align-items: center;
     padding: 16px;
+  }
+  .project-flex .is-featured .project-meta {
+    padding: 0;
   }
   .project-flex .is-featured .project-card-title {
     font-size: clamp(1.875rem, 3vw, 3rem);
