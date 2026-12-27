@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const routes = [
-  ['/', /Website untuk\s*usaha dan sekolah\./],
+  ['/', /Website untuk\s*usaha dan\s*sekolah\./],
   ['/karya', 'Karya kami.'],
   ['/layanan', 'Layanan yang jelas, hasil yang terukur.'],
   ['/tentang', 'Tim kecil, kerja yang rapi.'],

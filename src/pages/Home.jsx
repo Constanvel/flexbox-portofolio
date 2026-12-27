@@ -23,22 +23,18 @@ export default function Home({ onOpen }) {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero-inner">
           <div className="hero-copy">
-            <p className="label" data-hero-support>
-              FlexBox Studio · Bisnis dan pendidikan
-            </p>
             <LineTitle
               id="hero-title"
-              lines={['Website untuk', 'usaha dan sekolah.']}
+              lines={['Website untuk', 'usaha dan', 'sekolah.']}
             />
             <div className="hero-foot" data-hero-support>
               <p>
-                Dari daftar layanan sampai informasi pendaftaran, kami menata
-                isi website agar pengunjung mudah menemukan jawaban dan
-                menghubungi Anda lewat WhatsApp.
+                Kami merancang website yang memudahkan pelanggan menemukan
+                layanan dan calon siswa memilih jurusan.
               </p>
               <div className="hero-actions">
                 <Button href="/kontak">Bahas proyek</Button>
-                <a className="button-outline" href="/karya">
+                <a className="text-link" href="/karya">
                   Lihat karya
                 </a>
               </div>
@@ -47,11 +43,6 @@ export default function Home({ onOpen }) {
           <figure className="hero-visual" data-hero-visual>
             <div className="hero-devices">
               <div className="device-laptop">
-                <div className="device-bar" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
                 <div className="hero-preview">
                   <img
                     className="project-shot"
@@ -87,13 +78,8 @@ export default function Home({ onOpen }) {
 
       <section className="home-work" aria-labelledby="work-title">
         <div className="container">
-          <header className="section-heading" data-reveal>
-            <div>
-              <p className="label" data-index="01">
-                Karya
-              </p>
-              <h2 id="work-title">Website yang sudah kami bangun.</h2>
-            </div>
+          <header className="section-heading">
+            <h2 id="work-title">Karya pilihan</h2>
             <Button href="/karya" secondary>
               Semua karya
             </Button>
@@ -112,9 +98,7 @@ export default function Home({ onOpen }) {
       >
         <header className="section-heading" data-reveal>
           <div>
-            <p className="label" data-index="02">
-              Layanan
-            </p>
+            <p className="label">Layanan</p>
             <h2 id="services-title">Tiga cara kami membantu.</h2>
           </div>
           <Button href="/layanan" secondary>
@@ -152,9 +136,7 @@ export default function Home({ onOpen }) {
           />
         </figure>
         <div className="studio-copy" data-reveal>
-          <p className="label" data-index="03">
-            Tentang studio
-          </p>
+          <p className="label">Tentang studio</p>
           <h2 id="studio-title">
             Untuk kedai, toko, dan jasa yang ingin mudah ditemukan.
           </h2>
@@ -219,9 +201,7 @@ export default function Home({ onOpen }) {
         </div>
         <div className="process-copy">
           <header data-reveal>
-            <p className="label" data-index="04">
-              Proses
-            </p>
+            <p className="label">Proses</p>
             <h2 id="process-title">Jelas dari percakapan pertama.</h2>
           </header>
           <ol className="process-steps">
@@ -243,9 +223,7 @@ export default function Home({ onOpen }) {
         aria-labelledby="home-faq-title"
       >
         <header data-reveal>
-          <p className="label" data-index="05">
-            Pertanyaan umum
-          </p>
+          <p className="label">Pertanyaan umum</p>
           <h2 id="home-faq-title">Yang sering ditanyakan.</h2>
         </header>
         <div className="faq-list" data-reveal>
