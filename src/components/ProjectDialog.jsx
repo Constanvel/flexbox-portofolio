@@ -8,7 +8,7 @@ export default function ProjectDialog({ project, onClose, reduced, trigger }) {
     <img
       className="project-shot"
       src={`/images/works/${project.image}${mobile ? '-mobile' : ''}.webp`}
-      alt={`Tangkapan layar ${mobile ? 'mobile' : 'desktop'} ${project.name}`}
+      alt={`Tangkapan layar ${mobile ? 'mobile' : 'desktop'} ${project.name}: ${project.screen}`}
       width={mobile ? 585 : 1200}
       height={mobile ? 1266 : 750}
       loading="lazy"

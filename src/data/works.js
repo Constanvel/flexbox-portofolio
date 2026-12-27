@@ -7,6 +7,7 @@ export const works = [
     type: 'Website sekolah',
     url: 'https://smktelkom-pwt.sch.id/',
     image: 'smktelkom',
+    screen: 'beranda sekolah dan akses pendaftaran',
     summary:
       'Website utama sekolah vokasi teknologi: jurusan, prestasi, dan pendaftaran siswa baru dalam satu halaman yang mudah dijelajahi.',
     context:
@@ -31,6 +32,7 @@ export const works = [
     type: 'Aplikasi belajar bahasa Inggris',
     url: 'https://pijarumi.flexbox.web.id/',
     image: 'pijarumi',
+    screen: 'halaman masuk dan pilihan belajar',
     summary:
       'Belajar bahasa Inggris lewat pelajaran singkat, kuis, dan misi harian.',
     context:
@@ -48,6 +50,7 @@ export const works = [
     type: 'Aplikasi keuangan pelajar',
     url: 'https://sakupintar.flexbox.web.id/',
     image: 'sakupintar',
+    screen: 'halaman masuk pengelola uang saku',
     summary:
       'Pelajar bisa mencatat uang saku, mengatur anggaran, dan memantau target tabungan.',
     context:
@@ -65,6 +68,7 @@ export const works = [
     type: 'Edukasi lingkungan',
     url: 'https://eco-city-one.vercel.app/#/learn',
     image: 'ecocity',
+    screen: 'Jalur Belajar tentang sampah',
     summary:
       'Pelajari cara memilah sampah, praktikkan 3R, dan temukan lokasi daur ulang.',
     context:
@@ -92,6 +96,7 @@ export const works = [
     type: 'Absensi karyawan',
     url: 'https://absensiku-16669.web.app/',
     image: 'absensiku',
+    screen: 'halaman masuk sistem absensi karyawan',
     summary:
       'Sistem absensi berbasis kode QR untuk mencatat kehadiran karyawan dan menyusun laporan.',
     context:
