@@ -151,14 +151,16 @@ export default function ProjectDialog({ project, onClose, reduced, trigger }) {
             </p>
           )}
         </section>
-        <section>
-          <h3>Yang kami kerjakan</h3>
-          <ul>
-            {project.features.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
+        {project.features?.length > 0 && (
+          <section>
+            <h3>Yang kami kerjakan</h3>
+            <ul>
+              {project.features.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </dialog>
   );

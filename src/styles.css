@@ -661,6 +661,9 @@ button {
   gap: 16px;
   margin-top: 32px;
 }
+.study-brief section:only-child {
+  grid-column: 1 / -1;
+}
 .study-brief section {
   padding: 24px;
   border-radius: var(--radius-2);
