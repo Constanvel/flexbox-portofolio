@@ -70,6 +70,9 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
   await page.getByRole('link', { name: 'Bahas website bisnis' }).click();
   await expect(page).toHaveURL('/kontak');
   await expect(
+    page.getByRole('link', { name: 'Chat langsung di WhatsApp' }),
+  ).toHaveAttribute('href', 'https://wa.me/6285136971361');
+  await expect(
     page.getByRole('link', { name: '0851-3697-1361' }),
   ).toHaveAttribute('href', 'https://wa.me/6285136971361');
   await expect(

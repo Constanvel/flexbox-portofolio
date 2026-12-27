@@ -694,9 +694,17 @@ details[open] .faq-indicator::after {
 }
 
 /* ---------- Contact ---------- */
+.contact-page .page-intro {
+  padding-top: clamp(120px, 11vw, 164px);
+  padding-bottom: 32px;
+}
+.contact-page .page-intro .button {
+  margin-top: 20px;
+  white-space: normal;
+}
 .contact-layout {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  grid-template-columns: 1.3fr 1fr;
   gap: 24px;
   align-items: start;
   padding-top: 0;
@@ -707,21 +715,15 @@ details[open] .faq-indicator::after {
   padding: 32px;
   background: var(--color-surface-alt);
 }
-.contact-context h2 {
-  font-size: 2rem;
-}
 .contact-context ul {
   display: grid;
   gap: 8px;
   margin: 0;
-  padding-left: 20px;
   color: var(--color-text-muted);
-}
-.contact-context .contact-channels ul {
   padding: 0;
   list-style: none;
 }
-.contact-channels h3 {
+.contact-channels h2 {
   margin-bottom: 8px;
   font-size: 1rem;
 }
@@ -760,6 +762,10 @@ details[open] .faq-indicator::after {
 .contact-form-column {
   display: grid;
   gap: 24px;
+}
+.contact-form h2 {
+  font-size: 1.5rem;
+  margin-bottom: -12px;
 }
 .contact-form {
   display: grid;
@@ -816,6 +822,10 @@ details[open] .faq-indicator::after {
   }
 }
 @media (max-width: 860px) {
+  .contact-form,
+  .contact-context {
+    padding: 20px;
+  }
   .service-editorial-row,
   .support-faq,
   .home-faq,

@@ -19,29 +19,61 @@ export default function Contact() {
       <header className="container page-intro support-intro" data-reveal>
         <p className="eyebrow">Kontak</p>
         <h1>{titles.contact}</h1>
-        <p>
-          Ceritakan usaha, kebutuhan website, dan perkiraan waktu pengerjaan.
-          Tidak perlu menyiapkan brief lengkap.
-        </p>
+        <p>Chat langsung atau isi formulir singkat untuk menyiapkan pesan.</p>
+        <a
+          className="button"
+          href={`https://wa.me/${contact.whatsapp}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Chat langsung di WhatsApp <span aria-hidden="true">↗</span>
+        </a>
       </header>
       <section
         className="container section contact-layout"
         aria-labelledby="contact-form-title"
       >
+        <div className="contact-form-column" data-reveal>
+          <form className="contact-form" onSubmit={sendWhatsApp}>
+            <h2 id="contact-form-title">Siapkan pesan Anda</h2>
+            <p className="support-note">Semua kolom wajib diisi.</p>
+            <div className="contact-field">
+              <label htmlFor="contact-name">Nama Anda</label>
+              <input
+                id="contact-name"
+                name="name"
+                autoComplete="name"
+                required
+                maxLength={100}
+                pattern=".*\S.*"
+                placeholder="Nama yang bisa kami sapa"
+              />
+            </div>
+            <div className="contact-field">
+              <label htmlFor="contact-needs">Kebutuhan website Anda</label>
+              <p id="needs-hint">
+                Sebutkan jenis usaha, calon pelanggan, dan fitur yang
+                dibutuhkan. Jika ada, sertakan tautan website lama, target
+                waktu, dan anggaran.
+              </p>
+              <textarea
+                id="contact-needs"
+                name="needs"
+                rows={4}
+                aria-describedby="needs-hint"
+                required
+                maxLength={4000}
+                placeholder="Contoh: Saya punya kedai kopi dan ingin menampilkan menu, lokasi, dan tombol pesan."
+              />
+            </div>
+            <button className="button" type="submit">
+              Lanjut ke WhatsApp <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+        </div>
         <aside className="contact-context" data-reveal>
-          <p className="eyebrow">Siapkan percakapan</p>
-          <h2 id="contact-form-title">Mulai dengan cerita singkat.</h2>
-          <p>
-            Agar kebutuhan Anda lebih mudah dipahami, Anda bisa menyertakan:
-          </p>
-          <ul>
-            <li>Jenis usaha dan pelanggan yang Anda tuju.</li>
-            <li>Layanan atau produk yang ingin ditampilkan.</li>
-            <li>Website yang sudah ada, jika ingin diperbarui.</li>
-            <li>Perkiraan waktu dan anggaran, jika sudah ada.</li>
-          </ul>
           <div className="contact-channels">
-            <h3>Atau hubungi langsung</h3>
+            <h2>Kontak studio</h2>
             <ul>
               {channels.map(([label, href, text]) => (
                 <li key={label}>
@@ -71,37 +103,6 @@ export default function Contact() {
             </p>
           </div>
         </aside>
-        <div className="contact-form-column" data-reveal>
-          <form className="contact-form" onSubmit={sendWhatsApp}>
-            <p className="support-note">Semua kolom wajib diisi.</p>
-            <div className="contact-field">
-              <label htmlFor="contact-name">Nama Anda</label>
-              <input
-                id="contact-name"
-                name="name"
-                autoComplete="name"
-                required
-                maxLength={100}
-                pattern=".*\S.*"
-                placeholder="Nama yang bisa kami sapa"
-              />
-            </div>
-            <div className="contact-field">
-              <label htmlFor="contact-needs">Kebutuhan website Anda</label>
-              <textarea
-                id="contact-needs"
-                name="needs"
-                rows={7}
-                required
-                maxLength={4000}
-                placeholder="Ceritakan usaha Anda dan apa yang ingin Anda tampilkan di website."
-              />
-            </div>
-            <button className="button" type="submit">
-              Lanjut ke WhatsApp <span aria-hidden="true">↗</span>
-            </button>
-          </form>
-        </div>
       </section>
     </div>
   );
