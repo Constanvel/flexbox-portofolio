@@ -24,15 +24,13 @@ export function Brand() {
   );
 }
 export default function Navbar({ pathname, open, setOpen }) {
-  const { compact, hidden } = useNavbarScroll();
+  const compact = useNavbarScroll();
   const dialog = useRef(null);
   const trigger = useRef(null);
   const close = () => dialog.current?.close();
   return (
     <>
-      <header
-        className={`header ${compact ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''}`}
-      >
+      <header className={compact ? 'header is-scrolled' : 'header'}>
         <div className="nav-inner">
           <Brand />
           <nav aria-label="Navigasi utama">

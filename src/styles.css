@@ -287,13 +287,6 @@ button {
   z-index: 50;
   padding-inline: 14px;
   pointer-events: none;
-  transition: transform 0.4s var(--ease);
-}
-.header.is-hidden {
-  transform: translateY(-140%);
-}
-.header:focus-within {
-  transform: none;
 }
 .nav-inner {
   pointer-events: auto;

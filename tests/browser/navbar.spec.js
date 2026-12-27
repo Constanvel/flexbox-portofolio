@@ -11,7 +11,7 @@ async function scroll(page, y) {
   );
 }
 
-test('navbar compacts after 120px and hides after 400px with a 10px directional threshold', async ({
+test('navbar compacts after 120px and stays visible while scrolling', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -27,18 +27,10 @@ test('navbar compacts after 120px and hides after 400px with a 10px directional 
   await scroll(page, 121);
   await expect(header).toHaveClass(/is-scrolled/);
   expect((await inner.boundingBox()).width).toBeLessThan(initialWidth);
-  await scroll(page, 399);
-  await expect(header).not.toHaveClass(/is-hidden/);
-  await scroll(page, 400);
-  await expect(header).not.toHaveClass(/is-hidden/);
-  await scroll(page, 411);
-  await expect(header).toHaveClass(/is-hidden/);
-  await scroll(page, 405);
-  await expect(header).toHaveClass(/is-hidden/);
-  await scroll(page, 400);
-  await expect(header).not.toHaveClass(/is-hidden/);
-  await scroll(page, 411);
-  await expect(header).toHaveClass(/is-hidden/);
+  for (const y of [600, 1200, 500]) {
+    await scroll(page, y);
+    await expect(header).toBeInViewport({ ratio: 1 });
+  }
   const link = header.getByRole('link', { name: 'Karya', exact: true });
   await page.keyboard.press('Tab');
   await link.focus();
@@ -50,7 +42,7 @@ test('navbar compacts after 120px and hides after 400px with a 10px directional 
   ).not.toBe('none');
   await link.blur();
   await scroll(page, 0);
-  await expect(header).not.toHaveClass(/is-scrolled|is-hidden/);
+  await expect(header).not.toHaveClass(/is-scrolled/);
 });
 
 for (const width of [320, 768, 1023, 1024]) {
@@ -60,6 +52,8 @@ for (const width of [320, 768, 1023, 1024]) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
+    await scroll(page, 600);
+    await expect(page.locator('.header')).toBeInViewport({ ratio: 1 });
     const trigger = page.getByRole('button', { name: /^Menu/ });
     const navigation = page.getByRole('navigation', {
       name: 'Navigasi utama',
