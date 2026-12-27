@@ -102,17 +102,17 @@ test('live work dialog links to the site and passes Axe', async ({ page }) => {
     5,
   );
   await page
-    .getByRole('button', { name: 'Lihat karya SAGARA Rumah Sunat Modern' })
+    .getByRole('button', { name: 'Lihat karya Pijarumi' })
     .click();
   const dialog = page.getByRole('dialog', {
-    name: 'SAGARA Rumah Sunat Modern',
+    name: 'Pijarumi',
   });
   await expect(dialog).toBeVisible();
   await expect(dialog).not.toContainText('Bukan proyek klien');
   const visit = dialog.getByRole('link', { name: /^Kunjungi/ });
   await expect(visit).toHaveAttribute(
     'href',
-    'https://sagara-vert.vercel.app/',
+    'https://pijarumi.flexbox.web.id/',
   );
   await expect(visit).toHaveAttribute('target', '_blank');
   await expect(
