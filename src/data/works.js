@@ -76,22 +76,21 @@ export const works = [
     ],
   },
   {
-    id: 'kas',
-    code: 'WEB-05',
-    name: 'FlexKas',
-    type: 'Aplikasi keuangan tim',
-    url: 'https://kas.flexboxstudio.site/',
-    image: 'kas',
+    id: 'absensiku',
+    code: 'WEB-06',
+    name: 'AbsensiPro',
+    type: 'Absensi karyawan',
+    url: 'https://absensiku-16669.web.app/',
+    image: 'absensiku',
     summary:
-      'Pencatatan kas dan iuran tim FlexBox. Satu tim, satu kas, dan semua anggota bisa memeriksanya.',
+      'Sistem absensi berbasis kode QR untuk mencatat kehadiran karyawan dan menyusun laporan.',
     context:
-      'Iuran dan pengeluaran tim perlu tercatat terbuka, supaya anggota bisa mengecek status iurannya tanpa harus bertanya ke bendahara.',
+      'Karyawan mencatat kehadiran melalui kode QR. Pengelola dapat memantau kehadiran dan melihat laporan dalam satu aplikasi.',
     features: [
-      'Catatan pemasukan, pengeluaran, dan status iuran anggota',
-      'Akun tim dengan peran: pengelola kas dan anggota yang melihat',
-      'Bisa dipasang di layar utama ponsel',
+      'Akses terpisah untuk administrator dan karyawan',
+      'Pencatatan kehadiran dengan kode QR',
+      'Pemantauan kehadiran dan laporan absensi',
     ],
-    stack: ['Vite'],
   },
 ];
 
