@@ -164,7 +164,7 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -12% -10%;
+  inset: -12% max(-10%, calc(0px - var(--space-gutter)));
   background: url('/images/titik/jejak.webp') center / 100% 100% no-repeat;
   mask-image: linear-gradient(to right, transparent, black 9% 91%, transparent);
   pointer-events: none;
@@ -542,7 +542,7 @@ details[open] .faq-indicator::after {
   }
 }
 
-/* ---------- Support pages/* ---------- Support pages ---------- */
+/* ---------- Support pages ---------- */
 .support-intro h1 {
   max-width: min(18ch, 100%);
 }
@@ -901,10 +901,6 @@ details[open] .faq-indicator::after {
 }
 
 @media (max-width: 1023px) {
-  .studio-media::before,
-  .process-media::before {
-    inset: -12% -5%;
-  }
   .studio,
   .process {
     gap: 42px;

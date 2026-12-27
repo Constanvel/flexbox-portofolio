@@ -26,7 +26,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const route of routes) {
+    for (const route of [...routes, '/tidak-ditemukan']) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -35,7 +35,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
         route,
       ).toBeLessThanOrEqual(width);
 
-      // A page can fit the viewport while its heading still covers the dot pattern.
+      // Account for the translated illustration even when the page itself fits.
       const intro = page.locator('.blueprint-intro');
       if (await intro.count()) {
         const clear = await intro.evaluate((header) => {
@@ -44,8 +44,12 @@ for (const width of [320, 375, 768, 1024, 1440]) {
           const pattern = getComputedStyle(header, '::before');
           const left =
             box.right - parseFloat(pattern.right) - parseFloat(pattern.width);
+          const offset = new DOMMatrix(pattern.transform).m42;
           const bottom =
-            box.top + parseFloat(pattern.top) + parseFloat(pattern.height);
+            box.top +
+            parseFloat(pattern.top) +
+            offset +
+            parseFloat(pattern.height);
           return title.right <= left || title.top >= bottom;
         });
         expect(clear, route).toBe(true);
