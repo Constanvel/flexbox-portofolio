@@ -96,48 +96,50 @@ export default function ProjectDialog({ project, onClose, reduced, trigger }) {
           <p className="project-status">{project.status}</p>
         )}
       </div>
-      <div className="study-preview">
-        <div className="preview-toolbar">
-          <p className="eyebrow" id="preview-label">
-            Fig. 01 — Tampilan responsif
-          </p>
+      {project.image && (
+        <div className="study-preview">
+          <div className="preview-toolbar">
+            <p className="eyebrow" id="preview-label">
+              Tampilan responsif
+            </p>
+            <div
+              className="preview-switch"
+              role="group"
+              aria-label="Ukuran preview"
+            >
+              <button
+                type="button"
+                aria-pressed={!mobilePreview}
+                aria-controls="responsive-preview"
+                onClick={() => setMobilePreview(false)}
+              >
+                Desktop
+              </button>
+              <button
+                type="button"
+                aria-pressed={mobilePreview}
+                aria-controls="responsive-preview"
+                onClick={() => setMobilePreview(true)}
+              >
+                Mobile
+              </button>
+            </div>
+          </div>
           <div
-            className="preview-switch"
-            role="group"
-            aria-label="Ukuran preview"
+            className={`responsive-preview-stage ${mobilePreview ? 'shows-mobile' : ''}`}
+            id="responsive-preview"
+            aria-labelledby="preview-label"
           >
-            <button
-              type="button"
-              aria-pressed={!mobilePreview}
-              aria-controls="responsive-preview"
-              onClick={() => setMobilePreview(false)}
-            >
-              Desktop
-            </button>
-            <button
-              type="button"
-              aria-pressed={mobilePreview}
-              aria-controls="responsive-preview"
-              onClick={() => setMobilePreview(true)}
-            >
-              Mobile
-            </button>
+            <div className="responsive-preview-frame">
+              <div className="responsive-desktop">{shot(false)}</div>
+              <div className="responsive-mobile">{shot(true)}</div>
+            </div>
           </div>
+          <p className="preview-status" role="status">
+            Preview {mobilePreview ? 'mobile' : 'desktop'} · {project.name}
+          </p>
         </div>
-        <div
-          className={`responsive-preview-stage ${mobilePreview ? 'shows-mobile' : ''}`}
-          id="responsive-preview"
-          aria-labelledby="preview-label"
-        >
-          <div className="responsive-preview-frame">
-            <div className="responsive-desktop">{shot(false)}</div>
-            <div className="responsive-mobile">{shot(true)}</div>
-          </div>
-        </div>
-        <p className="preview-status" role="status">
-          Preview {mobilePreview ? 'mobile' : 'desktop'} · {project.name}
-        </p>
-      </div>
+      )}
       {project.annotations && (
         <ol className="study-notes">
           {project.annotations.map((note) => (
