@@ -19,21 +19,9 @@ export const works = [
     ],
     stack: ['Vite'],
     annotations: [
-      {
-        x: 74,
-        y: 5.5,
-        text: 'Navigasi terstruktur lengkap dengan pilihan bahasa dan tombol SPMB',
-      },
-      {
-        x: 36,
-        y: 40,
-        text: 'Aksi utama daftar SPMB dan lihat jurusan langsung di bagian hero',
-      },
-      {
-        x: 56,
-        y: 60.5,
-        text: 'Kartu pintas ke pendaftaran SPMB, asisten NEXA AI, dan pencari jurusan',
-      },
+      'Di bagian atas halaman, pengunjung bisa mengganti bahasa atau membuka pendaftaran SPMB.',
+      'Calon siswa bisa langsung memilih antara melihat jurusan dan mendaftar.',
+      'Kartu pintasan mengarah ke SPMB, asisten NEXA AI, dan pencari jurusan NextTel.',
     ],
   },
   {

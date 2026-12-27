@@ -26,6 +26,11 @@ test('project cards support keyboard activation, modal focus, locking, Escape an
   await expect(
     page.locator('.project-fan button').first(),
   ).toHaveAccessibleName('Lihat karya SMK Telkom Purwokerto');
+  await expect(page.locator('main section').nth(1)).toHaveAttribute(
+    'aria-labelledby',
+    'work-title',
+  );
+  await expect(page.locator('.service-cards article')).toHaveCount(3);
   const allWorks = page.getByRole('link', { name: 'Semua karya' });
   // The link is below the fold; let its scroll reveal finish before clicking.
   await allWorks.scrollIntoViewIfNeeded();

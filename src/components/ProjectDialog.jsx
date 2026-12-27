@@ -133,6 +133,13 @@ export default function ProjectDialog({ project, onClose, reduced, trigger }) {
           situs, November 2026.
         </p>
       </div>
+      {project.annotations && (
+        <ol className="study-notes">
+          {project.annotations.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ol>
+      )}
       <div className="study-brief">
         <section>
           <h3>Konteks</h3>

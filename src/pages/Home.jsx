@@ -4,7 +4,7 @@ import LineTitle from '../components/LineTitle';
 import Button from '../components/Button';
 import ProjectCard from '../components/ProjectCard';
 
-const hero = works.find((work) => work.id === 'smktelkom');
+const [hero] = works;
 
 const photos = [
   [
@@ -28,16 +28,16 @@ export default function Home({ onOpen }) {
             </p>
             <LineTitle
               id="hero-title"
-              lines={['Website yang jelas', 'untuk usaha Anda.']}
+              lines={['Website untuk', 'usaha dan sekolah.']}
             />
             <div className="hero-foot" data-hero-support>
               <p>
-                Kami membuat website yang mudah digunakan di ponsel untuk
-                bisnis, sekolah, dan lembaga pendidikan. Pengunjung bisa
-                menemukan informasi dan menghubungi Anda dengan mudah.
+                Dari daftar layanan sampai informasi pendaftaran, kami menata
+                isi website agar pengunjung mudah menemukan jawaban dan
+                menghubungi Anda lewat WhatsApp.
               </p>
               <div className="hero-actions">
-                <Button href="/kontak">Hubungi kami</Button>
+                <Button href="/kontak">Bahas proyek</Button>
                 <a className="button-outline" href="/karya">
                   Lihat karya
                 </a>
@@ -61,16 +61,6 @@ export default function Home({ onOpen }) {
                     height="750"
                     fetchPriority="high"
                   />
-                  {hero.annotations.map((note, i) => (
-                    <span
-                      className="fig-pin"
-                      key={note.text}
-                      style={{ left: `${note.x}%`, top: `${note.y}%` }}
-                      aria-hidden="true"
-                    >
-                      {i + 1}
-                    </span>
-                  ))}
                 </div>
               </div>
               <div className="device-phone">
@@ -84,48 +74,35 @@ export default function Home({ onOpen }) {
               </div>
             </div>
             <figcaption>
-              <span className="fig-title">
-                <span className="project-code">Fig. 01</span> Karya ·{' '}
-                {hero.name}
-              </span>
-              <ol className="fig-notes">
-                {hero.annotations.map((note) => (
-                  <li key={note.text}>{note.text}</li>
-                ))}
-              </ol>
+              <button
+                className="text-link"
+                onClick={(event) => onOpen(hero, event.currentTarget)}
+              >
+                {hero.name} <span aria-hidden="true">↗</span>
+              </button>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section
-        className="section container studio"
-        aria-labelledby="studio-title"
-      >
-        <figure className="studio-media media-card" data-reveal="media">
-          <img
-            src="/images/team-meeting.jpg"
-            alt="Lima anggota Flexbox bekerja bersama dengan laptop di meja"
-            width="1280"
-            height="959"
-            loading="lazy"
-          />
-        </figure>
-        <div className="studio-copy" data-reveal>
-          <p className="label" data-index="01">
-            Tentang studio
-          </p>
-          <h2 id="studio-title">
-            Untuk kedai, toko, dan jasa yang ingin mudah ditemukan.
-          </h2>
-          <p>
-            Pelanggan Anda membuka website untuk mencari jawaban: apa yang Anda
-            tawarkan, di mana Anda berada, dan bagaimana cara menghubungi Anda.
-            Kami memastikan jawaban itu ada di tempat yang tepat.
-          </p>
-          <Button href="/tentang" secondary>
-            Kenali cara kerja kami
-          </Button>
+      <section className="home-work" aria-labelledby="work-title">
+        <div className="container">
+          <header className="section-heading" data-reveal>
+            <div>
+              <p className="label" data-index="01">
+                Karya
+              </p>
+              <h2 id="work-title">Website yang sudah kami bangun.</h2>
+            </div>
+            <Button href="/karya" secondary>
+              Semua karya
+            </Button>
+          </header>
+          <div className="project-fan">
+            {works.slice(0, 3).map((project) => (
+              <ProjectCard key={project.id} project={project} onOpen={onOpen} />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -152,34 +129,43 @@ export default function Home({ onOpen }) {
               <p>{service.audience}</p>
             </article>
           ))}
-          <div className="service-card-dark-wrap" data-reveal>
-            <a className="service-card service-card-dark" href="/kontak">
-              <span className="service-number">04</span>
-              <h3>Belum yakin yang mana?</h3>
-              <p>Ceritakan usaha Anda. Kami bantu memilih.</p>
-            </a>
-          </div>
+        </div>
+        <div className="service-help" data-reveal>
+          <span>Belum yakin harus pilih yang mana?</span>
+          <Button href="/kontak" secondary>
+            Diskusikan dengan kami
+          </Button>
         </div>
       </section>
 
-      <section className="explorations" aria-labelledby="work-title">
-        <div className="container">
-          <header className="section-heading" data-reveal>
-            <div>
-              <p className="label" data-index="03">
-                Karya
-              </p>
-              <h2 id="work-title">Website yang sudah kami bangun.</h2>
-            </div>
-            <Button href="/karya" secondary>
-              Semua karya
-            </Button>
-          </header>
-          <div className="project-fan">
-            {works.slice(0, 3).map((project) => (
-              <ProjectCard key={project.id} project={project} onOpen={onOpen} />
-            ))}
-          </div>
+      <section
+        className="section container studio"
+        aria-labelledby="studio-title"
+      >
+        <figure className="studio-media media-card" data-reveal="media">
+          <img
+            src="/images/team-meeting.jpg"
+            alt="Lima anggota Flexbox bekerja bersama dengan laptop di meja"
+            width="1280"
+            height="959"
+            loading="lazy"
+          />
+        </figure>
+        <div className="studio-copy" data-reveal>
+          <p className="label" data-index="03">
+            Tentang studio
+          </p>
+          <h2 id="studio-title">
+            Untuk kedai, toko, dan jasa yang ingin mudah ditemukan.
+          </h2>
+          <p>
+            Pelanggan Anda membuka website untuk mencari jawaban: apa yang Anda
+            tawarkan, di mana Anda berada, dan bagaimana cara menghubungi Anda.
+            Kami memastikan jawaban itu ada di tempat yang tepat.
+          </p>
+          <Button href="/tentang" secondary>
+            Kenali cara kerja kami
+          </Button>
         </div>
       </section>
 
@@ -206,6 +192,12 @@ export default function Home({ onOpen }) {
                     <strong>{item.name}</strong>
                     <span>{item.role}</span>
                     {work && <span className="project-code">{work.code}</span>}
+                    <button
+                      className="text-link"
+                      onClick={(event) => onOpen(hero, event.currentTarget)}
+                    >
+                      {hero.name} <span aria-hidden="true">↗</span>
+                    </button>
                   </figcaption>
                 </figure>
               );
@@ -279,7 +271,7 @@ export default function Home({ onOpen }) {
             Tidak perlu brief lengkap. Cerita singkat tentang usaha Anda sudah
             cukup.
           </p>
-          <Button href="/kontak">Hubungi kami</Button>
+          <Button href="/kontak">Bahas proyek</Button>
         </div>
       </section>
     </>
