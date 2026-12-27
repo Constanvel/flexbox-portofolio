@@ -76,7 +76,9 @@ test('mobile menu animates without overriding reduced motion', async ({
 
 test('Karya shows the gallery without layout controls', async ({ page }) => {
   await page.goto('/karya');
-  await expect(page.getByRole('group', { name: 'Tata letak karya' })).toHaveCount(0);
+  await expect(
+    page.getByRole('group', { name: 'Tata letak karya' }),
+  ).toHaveCount(0);
   const gallery = page.getByRole('region', { name: 'Karya' });
   const cards = gallery.getByRole('article');
   await expect(cards).toHaveCount(6);

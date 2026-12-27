@@ -103,9 +103,7 @@ test('live work dialog links to the site and passes Axe', async ({ page }) => {
   await expect(page.getByRole('button', { name: /^Lihat karya/ })).toHaveCount(
     6,
   );
-  await page
-    .getByRole('button', { name: 'Lihat karya Pijarumi' })
-    .click();
+  await page.getByRole('button', { name: 'Lihat karya Pijarumi' }).click();
   const dialog = page.getByRole('dialog', {
     name: 'Pijarumi',
   });
