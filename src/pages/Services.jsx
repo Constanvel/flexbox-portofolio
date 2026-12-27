@@ -112,18 +112,18 @@ export default function Services() {
           ))}
         </div>
       </section>
-      <section className="container support-bottom-cta" data-reveal>
-        <div>
+      <section className="container support-bottom-cta">
+        <div className="closing-inner" data-reveal>
           <p className="eyebrow">Langkah berikutnya</p>
           <h2>Belum tahu harus mulai dari mana?</h2>
           <p>
             Ceritakan usaha Anda dan informasi yang ingin Anda sampaikan. Tidak
             perlu menyiapkan brief yang lengkap.
           </p>
+          <a className="button" href="/kontak">
+            Ceritakan kebutuhan Anda <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <a className="button" href="/kontak">
-          Ceritakan kebutuhan Anda <span aria-hidden="true">↗</span>
-        </a>
       </section>
     </div>
   );

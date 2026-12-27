@@ -392,6 +392,22 @@
   grid-template-columns: 1fr 1.4fr;
   gap: 48px;
 }
+.home-faq header,
+.support-faq .support-section-heading {
+  align-self: start;
+  margin-bottom: 0;
+}
+.home-faq header::after,
+.support-faq .support-section-heading::after {
+  content: '';
+  display: block;
+  width: min(72%, 300px);
+  aspect-ratio: 4 / 3;
+  background: url('/images/titik/faq.webp') center / contain no-repeat;
+}
+.support-faq .support-section-heading::after {
+  width: min(56%, 220px);
+}
 .home-faq h2,
 .support-section-heading h2 {
   margin-top: 16px;
@@ -450,43 +466,34 @@ details[open] .faq-indicator::after {
 /* ---------- Closing & bottom CTA ---------- */
 .closing-inner {
   display: grid;
+  grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
   justify-items: start;
-  gap: 24px;
-  padding: clamp(36px, 6vw, 88px);
+  gap: 20px;
+  padding: clamp(32px, 5vw, 72px);
   border-radius: var(--radius-3);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: #deedff;
 }
-.closing-inner p {
+.closing-inner::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1 / 5;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: url('/images/titik/flexbox.webp') center / contain no-repeat;
+}
+.closing-inner p:not(.label, .eyebrow) {
   max-width: 44ch;
   font-size: 1.1875rem;
-  color: var(--color-on-accent);
-}
-.closing-inner .button-arrow-orb {
-  color: var(--color-text);
-  background: var(--color-surface);
-}
-.support-bottom-cta {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 32px;
-  padding: clamp(32px, 6vw, 80px);
-  border-radius: var(--radius-3);
-  background: var(--color-surface-alt);
 }
 .closing-inner h2 {
   max-width: 18ch;
   font-size: var(--text-h1);
 }
 .support-bottom-cta {
-  margin-top: var(--space-section);
+  margin-top: clamp(44px, 5vw, 80px);
 }
-.support-bottom-cta h2 {
-  margin-block: 16px;
-  max-width: 18ch;
-}
-
 /* Page-specific objects occupy their own column beside the copy. */
 .blueprint-intro {
   position: relative;
@@ -967,9 +974,40 @@ details[open] .faq-indicator::after {
     max-width: 480px;
   }
 
-  .support-bottom-cta {
-    flex-direction: column;
-    align-items: start;
+  .home-faq header,
+  .support-faq .support-section-heading {
+    position: relative;
+    padding-right: 29%;
+  }
+  .home-faq header::after,
+  .support-faq .support-section-heading::after {
+    position: absolute;
+    width: 28%;
+    max-width: 150px;
+    inset: 0 0 0 auto;
+    margin-block: auto;
+    max-height: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .closing-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 22px;
+    gap: 18px;
+  }
+  .closing-inner::after {
+    grid-area: auto;
+    width: min(100%, 258px);
+  }
+  .closing-inner h2 {
+    font-size: clamp(2rem, 8.5vw, 3.5rem);
+  }
+  .closing-inner p:not(.label, .eyebrow) {
+    font-size: var(--text-body);
+  }
+  .closing-inner .button {
+    white-space: normal;
+    max-width: 100%;
   }
 }
 @media (max-width: 560px) {
