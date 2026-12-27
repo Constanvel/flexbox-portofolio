@@ -23,9 +23,11 @@ test('project cards support keyboard activation, modal focus, locking, Escape an
   await expect(page.getByRole('button', { name: /^Lihat karya/ })).toHaveCount(
     3,
   );
-  await expect(
-    page.locator('.project-fan button').first(),
-  ).toHaveAccessibleName('Lihat karya SMK Telkom Purwokerto');
+  await expect(page.locator('.project-fan .project-card-title')).toHaveText([
+    'SMK Telkom Purwokerto',
+    'Pijarumi',
+    'SakuPintar',
+  ]);
   await expect(page.locator('main section').nth(1)).toHaveAttribute(
     'aria-labelledby',
     'work-title',
