@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const routes = [
-  ['/', /Website untuk\s*usaha dan sekolah\./],
+  ['/', /Website untuk\s*usaha dan\s*sekolah\./],
   ['/karya', 'Karya kami.'],
   ['/layanan', 'Layanan yang jelas, hasil yang terukur.'],
   ['/tentang', 'Tim kecil, kerja yang rapi.'],
@@ -48,7 +48,7 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
   await page.evaluate(() => document.fonts.ready);
   expect(
     await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily),
-  ).toContain('Figtree');
+  ).toContain('Manrope');
   expect(
     await page
       .locator('body')
@@ -99,7 +99,7 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
   const opened = new URL(await page.evaluate(() => window.openedUrl));
   expect(opened.origin + opened.pathname).toBe('https://wa.me/6285136971361');
   expect(opened.searchParams.get('text')).toBe(
-    'Halo Flexbox, saya Pengunjung demo.\n\nKatalog usaha lokal.',
+    'Halo FlexBox, saya Pengunjung demo.\n\nKatalog usaha lokal.',
   );
   expect(externalFonts).toEqual([]);
   expect(writes).toEqual([]);

@@ -21,7 +21,7 @@ export default function About() {
     <div className="support-page about-page">
       <header className="container page-intro support-intro" data-reveal>
         <div className="about-intro-copy">
-          <p className="eyebrow">Tentang Flexbox</p>
+          <p className="eyebrow">Tentang FlexBox</p>
           <h1>{titles.about}</h1>
           <p>
             Kami tim pengembang website yang fokus membantu UMKM dan usaha lokal
@@ -32,7 +32,7 @@ export default function About() {
         <figure className="media-card about-team-photo" data-reveal="media">
           <img
             src="/images/team-outing.jpg"
-            alt="Lima anggota tim Flexbox berfoto bersama di luar ruangan"
+            alt="Lima anggota tim FlexBox berfoto bersama di luar ruangan"
             width="960"
             height="1280"
           />

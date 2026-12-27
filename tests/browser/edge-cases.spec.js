@@ -34,6 +34,22 @@ for (const width of [320, 375, 768, 1024, 1440]) {
         await page.evaluate(() => document.documentElement.scrollWidth),
         route,
       ).toBeLessThanOrEqual(width);
+
+      // A page can fit the viewport while its heading still covers the dot pattern.
+      const intro = page.locator('.blueprint-intro');
+      if (await intro.count()) {
+        const clear = await intro.evaluate((header) => {
+          const title = header.querySelector('h1').getBoundingClientRect();
+          const box = header.getBoundingClientRect();
+          const pattern = getComputedStyle(header, '::before');
+          const left =
+            box.right - parseFloat(pattern.right) - parseFloat(pattern.width);
+          const bottom =
+            box.top + parseFloat(pattern.top) + parseFloat(pattern.height);
+          return title.right <= left || title.top >= bottom;
+        });
+        expect(clear, route).toBe(true);
+      }
     }
     await page.goto('/karya');
     await page

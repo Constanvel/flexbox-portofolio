@@ -2,7 +2,6 @@
 .service-card,
 .about-principles article,
 .support-stages li,
-.service-editorial-row,
 .contact-form,
 .contact-context {
   border-radius: var(--radius-3);
@@ -14,88 +13,65 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
-  color: var(--color-text-muted);
+  color: var(--color-brand-blue-strong);
 }
 
 /* ---------- Hero ---------- */
 .hero {
-  background: var(--color-surface);
-  color: var(--color-text);
-  border-bottom: 1px solid var(--color-hero-border);
+  overflow: clip;
 }
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
   align-items: center;
-  gap: clamp(40px, 5vw, 80px);
-  padding-top: clamp(120px, 12vw, 160px);
-  padding-bottom: clamp(56px, 7vw, 104px);
-}
-.hero-copy {
-  display: grid;
-  gap: clamp(24px, 3vw, 36px);
-  justify-items: start;
-}
-.hero .label {
-  color: var(--color-text-muted);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-}
-.hero .label::before {
-  background: var(--color-brand-blue);
-  border-radius: 2px;
+  gap: 2vw;
+  padding-block: clamp(140px, 13vw, 200px) clamp(72px, 9vw, 144px);
 }
 .hero h1 {
-  color: var(--color-text);
-  font-size: clamp(2.75rem, 1rem + 3.4vw, 4.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.375rem, 5.55vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
 }
 .hero-foot {
   display: grid;
+  justify-items: start;
   gap: 28px;
-  padding-top: clamp(24px, 3vw, 32px);
-  border-top: 1px solid var(--color-hero-border);
+  margin-top: clamp(22px, 2.15vw, 32px);
 }
 .hero-foot p {
-  max-width: 46ch;
-  font-size: 1.1875rem;
-  line-height: 1.6;
+  max-width: 37ch;
+  font-size: clamp(1.0625rem, 1.45vw, 1.375rem);
+  line-height: 1.48;
   color: var(--color-text-muted);
 }
 .hero-actions {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 12px 24px;
 }
 /* Device mockup: the work itself is the hero image. */
 .hero-visual {
   position: relative;
   margin: 0;
-  padding: 0 6% 9% 0;
+  isolation: isolate;
+}
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  inset: -25% -11% -25% -8%;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--blueprint);
 }
 .device-laptop {
+  width: 92%;
   overflow: hidden;
-  border: 1px solid var(--color-hero-border);
-  border-radius: var(--radius-2);
-  background: var(--color-canvas);
+  border: 5px solid white;
+  border-radius: var(--radius-1);
   box-shadow:
     0 20px 44px -26px rgba(23, 25, 29, 0.16),
     0 2px 6px -2px rgba(23, 25, 29, 0.05);
-}
-.device-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  background: var(--color-canvas);
-  border-bottom: 1px solid var(--color-hero-border);
-}
-.device-bar span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #cfd6df;
 }
 .hero-preview {
   position: relative;
@@ -105,8 +81,8 @@
 .device-phone {
   position: absolute;
   right: 0;
-  bottom: 0;
-  width: clamp(118px, 27%, 168px);
+  bottom: -8%;
+  width: 24%;
   padding: 5px;
   border: 1px solid rgba(23, 25, 29, 0.14);
   border-radius: 22px;
@@ -128,39 +104,28 @@
 .hero-visual figcaption {
   margin-top: 18px;
   /* Keep the caption clear of the overlapping phone. */
-  padding-right: calc(clamp(118px, 27%, 168px) + 12px);
+  padding-right: calc(24% + 12px);
   font-size: var(--text-small);
   color: var(--color-text-muted);
 }
-@media (max-width: 1023px) {
+@media (max-width: 760px) {
   .hero-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 130px 56px;
+    gap: 58px;
+  }
+  .hero h1 {
+    font-size: clamp(2.375rem, 11.9vw, 5rem);
   }
   .hero-visual {
-    max-width: 640px;
+    width: min(100%, 600px);
+    justify-self: center;
   }
-}
-.hero .button {
-  background: var(--color-text);
-  color: var(--color-surface);
-}
-.hero .button-arrow-orb {
-  background: var(--color-brand-blue);
-  color: var(--color-surface);
-}
-.hero .button-outline {
-  background: var(--color-surface);
-  border-color: #c8cfd8;
-  color: var(--color-text);
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero .button:hover {
-    background: var(--color-text-hover);
+  .hero-visual::before {
+    inset: -20% -8% -12%;
   }
-  .hero .button-outline:hover {
-    background: var(--color-text);
-    border-color: var(--color-text);
-    color: var(--color-surface);
+  .device-phone {
+    bottom: 0;
   }
 }
 
@@ -228,17 +193,18 @@
 
 /* ---------- Karya ---------- */
 .home-work {
-  padding-block: var(--space-section);
+  padding-block: clamp(48px, 5vw, 80px) clamp(64px, 7vw, 112px);
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
-.home-work .text-link,
-.home-work .label,
-.home-work .label[data-index]::before {
-  color: var(--color-on-accent);
+.home-work .text-link {
+  color: inherit;
+}
+.home-work .section-heading {
+  align-items: baseline;
 }
 .home-work .section-heading h2 {
-  margin-bottom: 16px;
+  margin: 0;
 }
 .project-fan {
   display: grid;
@@ -249,11 +215,13 @@
 .project-fan .project-open {
   transition: transform 0.4s var(--ease);
 }
-.project-fan .project-card:nth-child(1) .project-open {
-  transform: rotate(-3deg) translateY(12px);
-}
-.project-fan .project-card:nth-child(3) .project-open {
-  transform: rotate(3deg) translateY(12px);
+@media (min-width: 861px) {
+  .project-fan .project-card:nth-child(1) .project-open {
+    transform: rotate(-3deg) translateY(12px);
+  }
+  .project-fan .project-card:nth-child(3) .project-open {
+    transform: rotate(3deg) translateY(12px);
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .project-fan .project-card .project-open:hover {
@@ -445,6 +413,7 @@ details[open] .faq-indicator::after {
   color: var(--color-on-accent);
 }
 .closing-inner .button-arrow-orb {
+  color: var(--color-text);
   background: var(--color-surface);
 }
 .support-bottom-cta {
@@ -468,9 +437,64 @@ details[open] .faq-indicator::after {
   max-width: 18ch;
 }
 
+/* Keep the halftone outside the text column. Crop instead of shrinking
+   the dots to fit a narrow screen. */
+.blueprint-intro,
+.about-page .support-intro {
+  position: relative;
+  isolation: isolate;
+}
+.blueprint-intro::before,
+.about-page .support-intro::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--blueprint);
+}
+.blueprint-intro::before {
+  right: var(--space-gutter);
+  top: clamp(126px, 11vw, 164px);
+  width: 36%;
+  height: clamp(210px, 21vw, 300px);
+  background-size: 148% auto;
+  background-position: 70% 30%;
+  mask-image: radial-gradient(ellipse 52% 50%, black 55%, transparent);
+}
+@media (min-width: 961px) {
+  .blueprint-intro > :is(h1, p, .work-description, .support-jump-links) {
+    max-width: min(60%, 48rem);
+  }
+  .work-intro::before {
+    right: 0;
+  }
+  .work-intro h1 {
+    font-size: clamp(4.25rem, 6vw, 6.25rem);
+  }
+}
+@media (max-width: 960px) {
+  .blueprint-intro::before {
+    width: min(34%, 210px);
+    height: 68px;
+    top: 86px;
+    background-size: 330px auto;
+    background-position: 76% 40%;
+    opacity: 0.85;
+  }
+  .blueprint-intro .eyebrow {
+    max-width: 61%;
+  }
+}
+
 /* ---------- Support pages ---------- */
 .support-intro h1 {
-  max-width: 18ch;
+  max-width: min(18ch, 100%);
+}
+.about-page .support-intro::before {
+  aspect-ratio: 12 / 7;
+  bottom: 8%;
+  right: 0;
+  width: min(48%, 560px);
 }
 .about-page .support-intro {
   display: grid;
@@ -505,7 +529,12 @@ details[open] .faq-indicator::after {
   .about-page .support-intro {
     grid-template-columns: minmax(0, 1fr);
   }
+  .about-page .support-intro::before {
+    bottom: 14%;
+    width: 100%;
+  }
   .about-team-photo {
+    width: 84%;
     justify-self: center;
   }
 }
@@ -530,16 +559,19 @@ details[open] .faq-indicator::after {
 .support-note {
   font-size: var(--text-small);
 }
+.services-page #layanan {
+  padding-top: 24px;
+}
 .service-editorial-list {
   display: grid;
-  gap: 16px;
+  border-top: 2px solid var(--color-text);
 }
 .service-editorial-row {
   display: grid;
   grid-template-columns: 80px 1fr 1.2fr;
   gap: 32px;
-  padding: clamp(24px, 3vw, 40px);
-  border: 1px solid var(--color-divider);
+  padding-block: clamp(28px, 4vw, 56px);
+  border-bottom: 1px solid var(--color-divider);
 }
 .service-editorial-heading h2 {
   margin-bottom: 12px;
@@ -572,7 +604,8 @@ details[open] .faq-indicator::after {
   top: 0.6em;
   width: 8px;
   height: 8px;
-  background: var(--color-text);
+  border-radius: 50%;
+  background: var(--color-brand-blue-strong);
 }
 .support-stages,
 .about-principles {
@@ -701,7 +734,7 @@ details[open] .faq-indicator::after {
 
 /* ---------- Contact ---------- */
 .contact-page .page-intro {
-  padding-top: clamp(120px, 11vw, 164px);
+  padding-top: clamp(136px, 11vw, 164px);
   padding-bottom: 32px;
 }
 .contact-page .page-intro .button {
@@ -719,7 +752,7 @@ details[open] .faq-indicator::after {
   display: grid;
   gap: 16px;
   padding: 32px;
-  background: var(--color-surface-alt);
+  background: #dfedfa;
 }
 .contact-context ul {
   display: grid;
@@ -779,6 +812,7 @@ details[open] .faq-indicator::after {
   justify-items: start;
   padding: 32px;
   border: 1px solid var(--color-divider);
+  border-top: 5px solid var(--color-brand-blue-strong);
 }
 .contact-field {
   display: grid;
@@ -805,14 +839,12 @@ details[open] .faq-indicator::after {
 }
 
 /* ---------- Work & 404 ---------- */
-.work-description {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 32px;
+.work-description p {
+  max-width: 48ch;
+  font-size: 1.1875rem;
 }
 .not-found {
-  padding-top: clamp(140px, 18vw, 220px);
+  padding-top: clamp(132px, 12vw, 180px);
 }
 .not-found h1 {
   margin-block: 20px 24px;
@@ -858,9 +890,7 @@ details[open] .faq-indicator::after {
     grid-template-columns: 1fr;
     max-width: 480px;
   }
-  .project-fan .project-card .project-open {
-    transform: none;
-  }
+
   .support-bottom-cta {
     flex-direction: column;
     align-items: start;
@@ -868,28 +898,25 @@ details[open] .faq-indicator::after {
 }
 @media (max-width: 560px) {
   .hero-inner {
-    gap: 28px;
-    padding-bottom: 36px;
+    padding-top: 116px;
+    gap: 48px;
   }
-  .hero-copy {
-    gap: 20px;
+  .home-work .section-heading {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .home-work .section-heading h2 {
+    font-size: clamp(1.625rem, 7vw, 2rem);
+  }
+  .hero-actions {
+    gap: 12px 18px;
   }
   .hero-foot {
     gap: 20px;
-    padding-top: 18px;
-  }
-  .hero-foot p {
-    font-size: 1rem;
-  }
-  .hero-visual {
-    padding: 0;
-  }
-  .hero-devices {
-    position: relative;
-    padding: 0 4% 12% 0;
   }
   .device-phone {
-    width: 104px;
+    width: 26%;
     right: 0;
     bottom: 0;
     border-radius: 18px;
@@ -900,6 +927,24 @@ details[open] .faq-indicator::after {
   }
   .hero-visual figcaption {
     margin-top: 16px;
-    padding-right: 110px;
+    padding-right: calc(26% + 8px);
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-actions {
+    gap: 12px;
+    font-size: 0.9375rem;
+  }
+  .hero-actions .button {
+    padding-left: 14px;
+    font-size: inherit;
+    gap: 8px;
+  }
+  .hero-actions .text-link {
+    font-size: inherit;
+  }
+  .hero-visual figcaption {
+    font-size: 0.875rem;
   }
 }

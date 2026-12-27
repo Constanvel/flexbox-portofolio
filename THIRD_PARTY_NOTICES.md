@@ -20,6 +20,8 @@ Catatan pengembangan, bukan nasihat hukum. Versi pasti terdapat dalam `package-l
 
 ## Font lokal
 
+Manrope ExtraBold (800), The Manrope Project Authors, SIL Open Font License 1.1. Font lokal: `public/fonts/Manrope-ExtraBold.ttf`. Lisensi: `public/licenses/Manrope-OFL.txt`.
+
 Figtree (variable, 300–900) karya Erik Kennedy, SIL Open Font License 1.1. File TTF disalin ke `public/fonts/` dan dimuat lokal; tidak memakai Google Fonts saat runtime. Teks lisensi: `public/licenses/Figtree-OFL.txt`.
 
 - https://github.com/erikdkennedy/figtree

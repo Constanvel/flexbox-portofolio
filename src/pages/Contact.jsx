@@ -7,7 +7,7 @@ export default function Contact() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = data.get('name').trim();
-    const text = `Halo Flexbox, saya ${name}.\n\n${data.get('needs').trim()}`;
+    const text = `Halo FlexBox, saya ${name}.\n\n${data.get('needs').trim()}`;
     const url = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
     const tab = window.open(url, '_blank');
     if (tab) tab.opener = null;
@@ -16,7 +16,10 @@ export default function Contact() {
 
   return (
     <div className="support-page contact-page">
-      <header className="container page-intro support-intro" data-reveal>
+      <header
+        className="container page-intro support-intro blueprint-intro"
+        data-reveal
+      >
         <p className="eyebrow">Kontak</p>
         <h1>{titles.contact}</h1>
         <p>Chat langsung atau isi formulir singkat untuk menyiapkan pesan.</p>

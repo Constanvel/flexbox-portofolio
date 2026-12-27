@@ -7,7 +7,7 @@ export default function Footer({ scrollTo }) {
     <footer className="footer">
       <div className="container footer-top">
         <div className="footer-brand-col">
-          <a className="footer-brand" href="/" aria-label="Flexbox — Beranda">
+          <a className="footer-brand" href="/" aria-label="FlexBox — Beranda">
             <img
               className="brand-mark"
               src="/logo.svg"
@@ -16,7 +16,7 @@ export default function Footer({ scrollTo }) {
               height="28"
               aria-hidden="true"
             />
-            <span>Flexbox</span>
+            <span>FlexBox</span>
           </a>
           <p className="footer-lead">
             Website bisnis, katalog produk, dan pembaruan website untuk UMKM dan
@@ -54,11 +54,11 @@ export default function Footer({ scrollTo }) {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} Flexbox</span>
+        <span>© {new Date().getFullYear()} FlexBox</span>
         <span>Tim pengembang website untuk UMKM.</span>
       </div>
       <p className="footer-wordmark" aria-hidden="true">
-        Flexbox
+        FlexBox
       </p>
     </footer>
   );

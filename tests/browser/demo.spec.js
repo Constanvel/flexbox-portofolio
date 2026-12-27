@@ -39,12 +39,8 @@ test('project cards support keyboard activation, modal focus, locking, Escape an
   await page.keyboard.press('Escape');
   await expect(featured).toBeFocused();
   const allWorks = page.getByRole('link', { name: 'Semua karya' });
-  // The link is below the fold; let its scroll reveal finish before clicking.
   await allWorks.scrollIntoViewIfNeeded();
-  await expect(allWorks.locator('xpath=ancestor::header')).toHaveCSS(
-    'opacity',
-    '1',
-  );
+  await expect(page.locator('.home-work header')).toHaveCSS('opacity', '1');
   await allWorks.click();
   await expect(page).toHaveURL('/karya');
   const cards = page.getByRole('button', { name: /^Lihat karya/ });
