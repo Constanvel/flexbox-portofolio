@@ -82,15 +82,19 @@ export default function ProjectDialog({ project, onClose, reduced, trigger }) {
       <div className="study-intro">
         <h2 id="study-title">{project.name}</h2>
         <p>{project.summary}</p>
-        <a
-          className="button-outline study-visit"
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Kunjungi {project.name}
-          <span aria-hidden="true"> ↗</span>
-        </a>
+        {project.url ? (
+          <a
+            className="button-outline study-visit"
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Kunjungi {project.name}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        ) : (
+          <p className="project-status">{project.status}</p>
+        )}
       </div>
       <div className="study-preview">
         <div className="preview-toolbar">

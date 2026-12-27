@@ -590,6 +590,11 @@ button {
   letter-spacing: -0.03em;
   line-height: 1.2;
 }
+.project-status {
+  margin-top: 8px;
+  color: var(--color-brand-blue-strong);
+  font-weight: 700;
+}
 .project-summary {
   max-width: 56ch;
   color: var(--color-text-muted);

@@ -30,6 +30,7 @@ export default function ProjectCard({ project, onOpen, featured = false }) {
             {project.type}
           </span>
           <span className="project-card-title">{project.name}</span>
+          {project.status && <span className="project-status">{project.status}</span>}
           <span className="project-summary">{project.summary}</span>
           <span className="text-link">
             Lihat karya <Arrow />
