@@ -67,6 +67,7 @@ export default function Home({ onOpen }) {
             <figcaption>
               <button
                 className="text-link"
+                aria-haspopup="dialog"
                 onClick={(event) => onOpen(hero, event.currentTarget)}
               >
                 {hero.name} <span aria-hidden="true">↗</span>

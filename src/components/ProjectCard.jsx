@@ -7,6 +7,7 @@ export default function ProjectCard({ project, onOpen, featured = false }) {
     >
       <button
         className="project-open"
+        aria-haspopup="dialog"
         onClick={(event) => onOpen(project, event.currentTarget)}
         aria-label={`Lihat karya ${project.name}`}
       >
