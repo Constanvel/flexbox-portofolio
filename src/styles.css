@@ -484,20 +484,29 @@ button {
 
 /* ---------- Project cards ---------- */
 .project-flex {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 .project-flex .project-card {
   min-width: 0;
 }
-.project-flex .project-card {
-  flex: 1 1 calc(50% - 12px);
+@media (min-width: 1024px) {
+  .project-flex {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .project-flex .project-card {
+    grid-column: span 2;
+  }
+  .project-flex .is-featured {
+    grid-column: 1 / -1;
+  }
+  .project-flex .project-card:nth-child(2),
+  .project-flex .project-card:nth-child(3) {
+    grid-column: span 3;
+  }
 }
-.project-flex .is-featured {
-  flex-basis: 100%;
-}
-@media (min-width: 861px) {
+@media (min-width: 1024px) {
   .project-flex .is-featured .project-open {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -582,8 +591,8 @@ button {
   margin-top: 6px;
 }
 @media (max-width: 760px) {
-  .project-flex .project-card {
-    flex-basis: 100%;
+  .project-flex {
+    grid-template-columns: minmax(0, 1fr);
   }
   .section-heading {
     flex-direction: column;
