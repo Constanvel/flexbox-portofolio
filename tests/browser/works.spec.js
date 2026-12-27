@@ -15,6 +15,22 @@ test('Website MPK displays its status and reorganization context', async ({ page
   await expect(card).toBeFocused();
 });
 
+test('the portfolio lists the six projects in order', async ({ page }) => {
+  await page.goto('/karya');
+  const gallery = page.getByRole('region', { name: 'Karya' });
+  await expect(gallery.locator('.project-card-title')).toHaveText([
+    'SMK Telkom Purwokerto',
+    'Pijarumi',
+    'SakuPintar',
+    'EcoCity',
+    'Website MPK',
+    'AbsensiPro',
+  ]);
+  await expect(gallery.locator('.project-code')).toHaveText([
+    'WEB-01', 'WEB-02', 'WEB-03', 'WEB-04', 'WEB-05', 'WEB-06',
+  ]);
+});
+
 const published = [
   ['SMK Telkom Purwokerto', 'https://smktelkom-pwt.sch.id/', 'smktelkom'],
   ['Pijarumi', 'https://pijarumi.flexbox.web.id/', 'pijarumi'],
