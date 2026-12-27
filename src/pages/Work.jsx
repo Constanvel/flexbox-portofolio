@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
-import projects from '../data/projects';
 import works from '../data/works';
 import LineTitle from '../components/LineTitle';
 import ProjectCard from '../components/ProjectCard';
@@ -43,9 +42,7 @@ export default function Work({ onOpen }) {
   return (
     <div className="container work-page">
       <header className="page-intro work-intro">
-        <p className="eyebrow">
-          Karya · {works.length} website · {projects.length} studi konsep
-        </p>
+        <p className="eyebrow">Karya · {works.length} website</p>
         <LineTitle>Karya kami.</LineTitle>
         <div className="work-description">
           <p>
@@ -56,9 +53,6 @@ export default function Work({ onOpen }) {
         </div>
       </header>
       <div className="flex-toggle" role="group" aria-label="Tata letak karya">
-        <code className="flex-toggle-prop" aria-hidden="true">
-          display: flex;
-        </code>
         {layouts.map(([value, label]) => (
           <button
             type="button"
@@ -66,8 +60,7 @@ export default function Work({ onOpen }) {
             aria-pressed={layout === value}
             onClick={() => choose(value)}
           >
-            <code>{value}</code>
-            <span>{label}</span>
+            {label}
           </button>
         ))}
       </div>
@@ -86,20 +79,6 @@ export default function Work({ onOpen }) {
             onOpen={onOpen}
           />
         ))}
-      </section>
-      <section className="work-studies" aria-labelledby="studies-title">
-        <header className="section-heading">
-          <div>
-            <p className="label">Eksplorasi</p>
-            <h2 id="studies-title">Studi desain yang kami buat sendiri.</h2>
-          </div>
-          <span className="concept-note">Bukan proyek klien</span>
-        </header>
-        <div className="project-flex" data-layout="wrap">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} onOpen={onOpen} />
-          ))}
-        </div>
       </section>
     </div>
   );

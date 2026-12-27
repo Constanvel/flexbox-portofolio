@@ -13,7 +13,7 @@ async function axe(page) {
   ).toEqual([]);
 }
 
-test('project studies support keyboard activation, modal focus, locking, Escape and reopening', async ({
+test('project cards support keyboard activation, modal focus, locking, Escape and reopening', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -23,17 +23,24 @@ test('project studies support keyboard activation, modal focus, locking, Escape 
   await expect(page.getByRole('button', { name: /^Lihat karya/ })).toHaveCount(
     3,
   );
-  const allStudies = page.getByRole('link', { name: 'Semua karya' });
+  await expect(
+    page.locator('.project-fan button').first(),
+  ).toHaveAccessibleName('Lihat karya SMK Telkom Purwokerto');
+  const allWorks = page.getByRole('link', { name: 'Semua karya' });
   // The link is below the fold; let its scroll reveal finish before clicking.
-  await allStudies.scrollIntoViewIfNeeded();
-  await expect(allStudies.locator('xpath=ancestor::header')).toHaveCSS(
+  await allWorks.scrollIntoViewIfNeeded();
+  await expect(allWorks.locator('xpath=ancestor::header')).toHaveCSS(
     'opacity',
     '1',
   );
-  await allStudies.click();
+  await allWorks.click();
   await expect(page).toHaveURL('/karya');
-  const cards = page.getByRole('button', { name: /^Lihat studi desain/ });
-  await expect(cards).toHaveCount(3);
+  const cards = page.getByRole('button', { name: /^Lihat karya/ });
+  await expect(cards).toHaveCount(5);
+  await expect(cards.first()).toHaveAccessibleName(
+    'Lihat karya SMK Telkom Purwokerto',
+  );
+  await expect(page.getByText('Eksplorasi')).toHaveCount(0);
   await cards.first().focus();
   for (let index = 0; index < 3; index++) {
     await expect(cards.nth(index)).toBeFocused();
@@ -41,18 +48,17 @@ test('project studies support keyboard activation, modal focus, locking, Escape 
   }
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog', {
-    name: 'Panel pengelolaan katalog',
+    name: 'Menfess Spenthree',
   });
-  const close = page.getByRole('button', { name: 'Tutup studi desain' });
+  const close = page.getByRole('button', { name: 'Tutup detail karya' });
   await expect(dialog).toBeVisible();
   await expect(close).toBeFocused();
   await expect
     .poll(() => dialog.evaluate((el) => Number(getComputedStyle(el).opacity)))
     .toBe(1);
-  await expect(dialog).toContainText('Bukan proyek klien');
+  await expect(dialog.getByRole('img', { name: /desktop/ })).toBeVisible();
   await page.keyboard.press('Tab');
-  // A native dialog with one focusable control may cycle through browser chrome.
-  // Returning with Shift+Tab must focus the modal, never a background control.
+  await expect(dialog.getByRole('link')).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(close).toBeFocused();
   await expect(page.locator('html')).toHaveCSS('overflow', 'hidden');
@@ -74,28 +80,12 @@ test('project studies support keyboard activation, modal focus, locking, Escape 
   await expect(cards.nth(2)).toBeFocused();
   await cards.first().click();
   await expect(
-    page.getByRole('dialog', { name: 'Profil bisnis usaha lokal' }),
+    page.getByRole('dialog', { name: 'SMK Telkom Purwokerto' }),
   ).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(cards.first()).toBeFocused();
   expect(errors).toEqual([]);
 });
-
-for (const name of [
-  'Profil bisnis usaha lokal',
-  'Katalog produk',
-  'Panel pengelolaan katalog',
-]) {
-  test(`study dialog ${name} passes Axe`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/karya');
-    await page
-      .getByRole('button', { name: `Lihat studi desain ${name}`, exact: true })
-      .click();
-    await expect(page.getByRole('dialog', { name, exact: true })).toBeVisible();
-    await axe(page);
-  });
-}
 
 test('live work dialog links to the site and passes Axe', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -154,9 +144,9 @@ test('touch devices use native scrolling and accessible modal menu navigation', 
   await trigger.tap();
   await menu.getByRole('link', { name: /Karya/ }).tap();
   await expect(page).toHaveURL('/karya');
-  await expect(
-    page.getByRole('button', { name: /^Lihat studi desain/ }),
-  ).toHaveCount(3);
+  await expect(page.getByRole('button', { name: /^Lihat karya/ })).toHaveCount(
+    5,
+  );
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
   await context.close();

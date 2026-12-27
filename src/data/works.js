@@ -1,33 +1,8 @@
 // Live websites built by the team. Copy is based on what each site shows.
 export const works = [
   {
-    id: 'sagara',
-    code: 'WEB-01',
-    name: 'SAGARA Rumah Sunat Modern',
-    type: 'Website profil usaha',
-    url: 'https://sagara-vert.vercel.app/',
-    image: 'sagara',
-    summary:
-      'Website layanan khitan modern di Banteran, Sumbang, yang menenangkan keluarga dan mengarahkan mereka berkonsultasi lewat WhatsApp.',
-    context:
-      'Keluarga datang dengan banyak pertanyaan dan rasa cemas. Website perlu menjelaskan pilihan metode, pembiusan, dan perawatan dengan nada yang tenang, lalu memudahkan konsultasi.',
-    features: [
-      'Penjelasan metode: Smart Klamp, bius Comfort-In tanpa jarum, dan laser',
-      'Layanan per kebutuhan: anak, bayi, dewasa, dan kebutuhan khusus',
-      'Galeri foto, FAQ, lokasi, dan kebijakan privasi',
-      'Tombol konsultasi WhatsApp di setiap layanan',
-    ],
-    stack: ['Next.js'],
-    // Titik anotasi di mockup hero; x/y dalam persen dari screenshot desktop.
-    annotations: [
-      { x: 58, y: 4.5, text: 'Navigasi ringkas, empat menu saja' },
-      { x: 44, y: 36, text: 'Judul hangat yang menenangkan keluarga' },
-      { x: 38, y: 62, text: 'Daftar atau lihat paket langsung dari hero' },
-    ],
-  },
-  {
     id: 'smktelkom',
-    code: 'WEB-02',
+    code: 'WEB-01',
     name: 'SMK Telkom Purwokerto',
     type: 'Website sekolah',
     url: 'https://smktelkom-pwt.sch.id/',
@@ -60,6 +35,25 @@ export const works = [
         text: 'Kartu pintas ke pendaftaran SPMB, asisten NEXA AI, dan pencari jurusan',
       },
     ],
+  },
+  {
+    id: 'sagara',
+    code: 'WEB-01',
+    name: 'SAGARA Rumah Sunat Modern',
+    type: 'Website profil usaha',
+    url: 'https://sagara-vert.vercel.app/',
+    image: 'sagara',
+    summary:
+      'Website layanan khitan modern di Banteran, Sumbang, yang menenangkan keluarga dan mengarahkan mereka berkonsultasi lewat WhatsApp.',
+    context:
+      'Keluarga datang dengan banyak pertanyaan dan rasa cemas. Website perlu menjelaskan pilihan metode, pembiusan, dan perawatan dengan nada yang tenang, lalu memudahkan konsultasi.',
+    features: [
+      'Penjelasan metode: Smart Klamp, bius Comfort-In tanpa jarum, dan laser',
+      'Layanan per kebutuhan: anak, bayi, dewasa, dan kebutuhan khusus',
+      'Galeri foto, FAQ, lokasi, dan kebijakan privasi',
+      'Tombol konsultasi WhatsApp di setiap layanan',
+    ],
+    stack: ['Next.js'],
   },
   {
     id: 'menfess',

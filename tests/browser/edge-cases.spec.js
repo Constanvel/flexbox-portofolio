@@ -37,7 +37,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     }
     await page.goto('/karya');
     await page
-      .getByRole('button', { name: /^Lihat studi desain/ })
+      .getByRole('button', { name: /^Lihat karya/ })
       .first()
       .click();
     const dialog = page.getByRole('dialog');

@@ -30,7 +30,7 @@ const meta = {
   ],
   '/karya': [
     'Karya kami',
-    'Website yang sudah kami bangun: SAGARA, SMK Telkom Purwokerto, Menfess Spenthree, FlexBoard, dan FlexKas.',
+    'Website yang sudah kami bangun: SMK Telkom Purwokerto, SAGARA, Menfess Spenthree, FlexBoard, dan FlexKas.',
   ],
   '/layanan': [
     'Layanan & cara kerja',
