@@ -1,4 +1,12 @@
 @font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Figtree';
   src: url('/fonts/Figtree-VariableFont_wght.ttf') format('truetype');
   font-weight: 300 900;
@@ -18,11 +26,11 @@
   --color-control-border: #656b78;
   --color-accent: #4288c8;
   --color-accent-hover: #5b9bd5;
-  --color-brand-blue: #3e83c4;
-  --color-brand-blue-strong: #2b6ba8;
+  --color-brand-blue: var(--color-brand-blue-strong);
+  --color-brand-blue-strong: #235d98;
   --color-on-accent: #17191d;
-  --color-accent-text: #1f5a93;
-  --color-focus-ring: #1f5a93;
+  --color-accent-text: #235d98;
+  --color-focus-ring: #235d98;
   /* Derived roles for dark card, footer and scrim. */
   --color-text-hover: #2c303a;
   --color-on-dark-muted: #c6cbd5;
@@ -32,6 +40,8 @@
   --color-scrim: rgba(23, 25, 29, 0.6);
 
   --font-primary: 'Figtree', sans-serif;
+  --font-heading: 'Manrope', var(--font-primary);
+  --blueprint: url('/images/cetak-biru.png') center / 100% 100% no-repeat;
 
   --text-display: clamp(4rem, 1rem + 13vw, 13rem);
   --text-h1: clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem);
@@ -82,9 +92,10 @@ p {
 h1,
 h2,
 h3 {
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 800;
   line-height: 1.04;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 h1 {
@@ -216,8 +227,8 @@ button {
   height: 40px;
   overflow: hidden;
   border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-brand-blue-strong);
+  color: var(--color-surface);
 }
 .button-arrow-track {
   display: grid;
@@ -302,7 +313,7 @@ button {
   display: flex;
   align-items: center;
   gap: 24px;
-  width: min(1280px, 100%);
+  width: min(1280px, 88vw);
   margin-inline: auto;
   padding: 8px 8px 8px 22px;
   border: 1px solid var(--color-hero-border);
@@ -320,15 +331,15 @@ button {
   align-items: center;
   min-height: 44px;
   gap: 10px;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.625rem;
+  font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--color-text);
 }
 .brand-mark {
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
 }
 .header nav {
@@ -348,19 +359,9 @@ button {
   font-weight: 500;
 }
 .header nav a[aria-current='page'] {
-  color: var(--color-text);
-}
-.nav-index {
-  font-family: var(--font-primary);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-  color: #646d7a;
-}
-.header nav a[aria-current='page'] .nav-index {
   color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 @media (hover: hover) and (pointer: fine) {
   .header nav a:hover {
@@ -453,6 +454,9 @@ button {
   cursor: pointer;
 }
 @media (max-width: 1023px) {
+  .nav-inner {
+    width: 100%;
+  }
   .header nav,
   .header .button {
     display: none;
@@ -613,8 +617,9 @@ button {
   padding: 18px 14px 14px;
 }
 .project-card-title {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1rem + 0.65vw, 1.625rem);
+  font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.2;
 }
@@ -826,8 +831,8 @@ button {
   gap: 10px;
   justify-self: start;
   min-height: 44px;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.625rem;
+  font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--color-surface);
 }

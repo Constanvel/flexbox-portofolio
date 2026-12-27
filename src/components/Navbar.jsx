@@ -10,7 +10,7 @@ export const navigation = [
 ];
 export function Brand() {
   return (
-    <a className="brand" href="/" aria-label="Flexbox — Beranda">
+    <a className="brand" href="/" aria-label="FlexBox — Beranda">
       <img
         className="brand-mark"
         src="/logo.svg"
@@ -19,7 +19,7 @@ export function Brand() {
         height="26"
         aria-hidden="true"
       />
-      Flexbox
+      FlexBox
     </a>
   );
 }
@@ -36,15 +36,12 @@ export default function Navbar({ pathname, open, setOpen }) {
         <div className="nav-inner">
           <Brand />
           <nav aria-label="Navigasi utama">
-            {navigation.slice(1, 4).map(([href, label], i) => (
+            {navigation.slice(1, 4).map(([href, label]) => (
               <a
                 key={href}
                 href={href}
                 aria-current={pathname === href ? 'page' : undefined}
               >
-                <span className="nav-index" aria-hidden="true">
-                  0{i + 1}
-                </span>
                 {label}
               </a>
             ))}
@@ -81,7 +78,7 @@ export default function Navbar({ pathname, open, setOpen }) {
       >
         <div className="menu-top">
           <p id="menu-title" className="eyebrow">
-            Flexbox / Navigasi
+            FlexBox / Navigasi
           </p>
           <button
             className="close-button"

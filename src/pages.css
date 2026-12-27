@@ -445,6 +445,7 @@ details[open] .faq-indicator::after {
   color: var(--color-on-accent);
 }
 .closing-inner .button-arrow-orb {
+  color: var(--color-text);
   background: var(--color-surface);
 }
 .support-bottom-cta {

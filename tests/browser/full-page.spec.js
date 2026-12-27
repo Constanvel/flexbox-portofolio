@@ -48,7 +48,7 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
   await page.evaluate(() => document.fonts.ready);
   expect(
     await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily),
-  ).toContain('Figtree');
+  ).toContain('Manrope');
   expect(
     await page
       .locator('body')
