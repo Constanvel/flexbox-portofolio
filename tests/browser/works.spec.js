@@ -1,5 +1,20 @@
 import { test, expect } from '@playwright/test';
 
+test('Website MPK displays its status and reorganization context', async ({ page }) => {
+  await page.goto('/karya');
+  const card = page.getByRole('button', { name: /Website MPK, Sedang dijeda/ });
+  await expect(card).toContainText('reorganisasi');
+  await expect(card.locator('img')).toHaveCount(0);
+  await card.click();
+  const dialog = page.getByRole('dialog', { name: 'Website MPK' });
+  await expect(dialog).toContainText('Sedang dijeda');
+  await expect(dialog.getByRole('link')).toHaveCount(0);
+  await expect(dialog.getByRole('img')).toHaveCount(0);
+  await expect(dialog.getByRole('group', { name: 'Ukuran preview' })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(card).toBeFocused();
+});
+
 const published = [
   ['SMK Telkom Purwokerto', 'https://smktelkom-pwt.sch.id/', 'smktelkom'],
   ['Pijarumi', 'https://pijarumi.flexbox.web.id/', 'pijarumi'],
