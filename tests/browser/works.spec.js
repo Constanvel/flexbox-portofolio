@@ -5,6 +5,7 @@ const published = [
   ['Pijarumi', 'https://pijarumi.flexbox.web.id/', 'pijarumi'],
   ['SakuPintar', 'https://sakupintar.flexbox.web.id/', 'sakupintar'],
   ['EcoCity', 'https://eco-city-one.vercel.app/#/learn', 'ecocity'],
+  ['AbsensiPro', 'https://absensiku-16669.web.app/', 'absensiku'],
 ];
 
 for (const [name, url, image] of published) {
