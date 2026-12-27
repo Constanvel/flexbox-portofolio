@@ -12,14 +12,20 @@ export default function ProjectCard({ project, onOpen, featured = false }) {
         aria-label={`Lihat karya ${project.name}`}
       >
         <span className="project-image">
-          <img
-            className="project-shot"
-            src={`/images/works/${project.image}.webp`}
-            alt=""
-            width="1200"
-            height="750"
-            loading="lazy"
-          />
+          {project.image ? (
+            <img
+              className="project-shot"
+              src={`/images/works/${project.image}.webp`}
+              alt=""
+              width="1200"
+              height="750"
+              loading="lazy"
+            />
+          ) : (
+            <span className="project-cover" aria-hidden="true">
+              {project.name}
+            </span>
+          )}
           <span className="project-cutout">
             <Arrow />
           </span>

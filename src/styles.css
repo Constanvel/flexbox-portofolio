@@ -544,6 +544,19 @@ button {
   overflow: hidden;
   border-radius: var(--radius-2);
 }
+.project-cover {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1200 / 750;
+  place-items: center;
+  padding: 24px;
+  background: var(--blueprint), var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  text-align: center;
+}
 .project-image > .project-shot {
   transition: transform 0.6s var(--ease);
 }
