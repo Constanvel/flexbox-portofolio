@@ -131,8 +131,7 @@ export default function ProjectDialog({ project, onClose, reduced, trigger }) {
           </div>
         </div>
         <p className="preview-status" role="status">
-          Preview {mobilePreview ? 'mobile' : 'desktop'} · tangkapan layar
-          situs, November 2026.
+          Preview {mobilePreview ? 'mobile' : 'desktop'} · {project.name}
         </p>
       </div>
       {project.annotations && (
