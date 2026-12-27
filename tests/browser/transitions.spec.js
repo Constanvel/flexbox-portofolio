@@ -77,5 +77,21 @@ test('mobile menu animates without overriding reduced motion', async ({
 test('Karya shows the gallery without layout controls', async ({ page }) => {
   await page.goto('/karya');
   await expect(page.getByRole('group', { name: 'Tata letak karya' })).toHaveCount(0);
-  await expect(page.getByRole('region', { name: 'Karya' })).toBeVisible();
+  const gallery = page.getByRole('region', { name: 'Karya' });
+  const cards = gallery.getByRole('article');
+  await expect(cards).toHaveCount(6);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const first = await cards.first().boundingBox();
+  const second = await cards.nth(1).boundingBox();
+  expect(second.x).toBe(first.x);
+  expect(second.y).toBeGreaterThan(first.y + first.height);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const featured = await cards.first().boundingBox();
+  const left = await cards.nth(1).boundingBox();
+  const right = await cards.nth(2).boundingBox();
+  expect(featured.width).toBeGreaterThan(left.width);
+  expect(left.y).toBe(right.y);
+  expect(right.x).toBeGreaterThan(left.x + left.width);
 });
