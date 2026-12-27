@@ -1,3 +1,4 @@
+import DotArt from '../components/DotArt';
 import { services, stages, questions, titles } from '../data/content';
 import '../pages.css';
 
@@ -42,6 +43,7 @@ export default function Services() {
               <div className="service-editorial-heading">
                 <h2>{service.title}</h2>
                 <p>{service.audience}</p>
+                <DotArt name={service.art} />
               </div>
               <div className="service-editorial-detail">
                 <p>{service.need}</p>
@@ -110,18 +112,18 @@ export default function Services() {
           ))}
         </div>
       </section>
-      <section className="container support-bottom-cta" data-reveal>
-        <div>
+      <section className="container support-bottom-cta">
+        <div className="closing-inner" data-reveal>
           <p className="eyebrow">Langkah berikutnya</p>
           <h2>Belum tahu harus mulai dari mana?</h2>
           <p>
             Ceritakan usaha Anda dan informasi yang ingin Anda sampaikan. Tidak
             perlu menyiapkan brief yang lengkap.
           </p>
+          <a className="button" href="/kontak">
+            Ceritakan kebutuhan Anda <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <a className="button" href="/kontak">
-          Ceritakan kebutuhan Anda <span aria-hidden="true">↗</span>
-        </a>
       </section>
     </div>
   );

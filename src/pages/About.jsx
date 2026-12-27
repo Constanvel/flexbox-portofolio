@@ -91,18 +91,18 @@ export default function About() {
         </div>
       </section>
 
-      <section className="container support-bottom-cta" data-reveal>
-        <div>
+      <section className="container support-bottom-cta">
+        <div className="closing-inner" data-reveal>
           <p className="eyebrow">Langkah berikutnya</p>
           <h2>Apa yang perlu diketahui pelanggan Anda?</h2>
           <p>
             Ceritakan usaha Anda, lalu kita bahas bentuk website yang masuk akal
             untuk kebutuhan tersebut.
           </p>
+          <a className="button" href="/kontak">
+            Bahas kebutuhan Anda <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <a className="button" href="/kontak">
-          Bahas kebutuhan Anda <span aria-hidden="true">↗</span>
-        </a>
       </section>
     </div>
   );
