@@ -1,0 +1,27 @@
+import { test, expect } from '@playwright/test';
+
+const published = [
+  ['SMK Telkom Purwokerto', 'https://smktelkom-pwt.sch.id/', 'smktelkom'],
+];
+
+for (const [name, url, image] of published) {
+  test(`${name} opens its own website and previews`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/karya');
+    const card = page.getByRole('button', { name: `Lihat karya ${name}`, exact: true });
+    await card.click();
+    const dialog = page.getByRole('dialog', { name, exact: true });
+    const visit = dialog.getByRole('link', { name: `Kunjungi ${name}` });
+    await expect(visit).toHaveAttribute('href', url);
+    await expect(visit).toHaveAttribute('target', '_blank');
+    await expect(visit).toHaveAttribute('rel', 'noopener noreferrer');
+    for (const [device, suffix] of [['Desktop', ''], ['Mobile', '-mobile']]) {
+      await dialog.getByRole('button', { name: device, exact: true }).click();
+      const preview = dialog.getByRole('img', { name: new RegExp(device, 'i') });
+      await expect(preview).toHaveAttribute('src', `/images/works/${image}${suffix}.webp`);
+      await expect.poll(() => preview.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    }
+    await page.keyboard.press('Escape');
+    await expect(card).toBeFocused();
+  });
+}
