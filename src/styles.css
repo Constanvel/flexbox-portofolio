@@ -539,6 +539,7 @@ button {
 .project-image {
   position: relative;
   width: 100%;
+  aspect-ratio: 1200 / 750;
   display: block;
   overflow: hidden;
   border-radius: var(--radius-2);
@@ -546,7 +547,7 @@ button {
 .project-cover {
   display: grid;
   width: 100%;
-  aspect-ratio: 1200 / 750;
+  height: 100%;
   place-items: center;
   padding: 24px;
   background: var(--blueprint), var(--color-canvas);
