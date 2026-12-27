@@ -31,6 +31,13 @@ test('project cards support keyboard activation, modal focus, locking, Escape an
     'work-title',
   );
   await expect(page.locator('.service-cards article')).toHaveCount(3);
+  const featured = page.locator('figcaption button');
+  await featured.click();
+  const detail = page.getByRole('dialog', { name: 'SMK Telkom Purwokerto' });
+  await expect(detail.locator('.study-notes li')).toHaveCount(3);
+  await expect(detail.locator('.study-preview')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(featured).toBeFocused();
   const allWorks = page.getByRole('link', { name: 'Semua karya' });
   // The link is below the fold; let its scroll reveal finish before clicking.
   await allWorks.scrollIntoViewIfNeeded();
