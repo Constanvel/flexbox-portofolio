@@ -174,13 +174,15 @@ export default function Home({ onOpen }) {
                   <figcaption>
                     <strong>{item.name}</strong>
                     <span>{item.role}</span>
-                    {work && <span className="project-code">{work.code}</span>}
-                    <button
-                      className="text-link"
-                      onClick={(event) => onOpen(hero, event.currentTarget)}
-                    >
-                      {hero.name} <span aria-hidden="true">↗</span>
-                    </button>
+                    {work && (
+                      <button
+                        className="text-link"
+                        aria-haspopup="dialog"
+                        onClick={(event) => onOpen(work, event.currentTarget)}
+                      >
+                        {work.name} <span aria-hidden="true">↗</span>
+                      </button>
+                    )}
                   </figcaption>
                 </figure>
               );
