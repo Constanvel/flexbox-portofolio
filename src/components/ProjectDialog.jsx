@@ -9,6 +9,8 @@ export default function ProjectDialog({ project, onClose, reduced, trigger }) {
       className="project-shot"
       src={`/images/works/${project.image}${mobile ? '-mobile' : ''}.webp`}
       alt={`Tangkapan layar ${mobile ? 'mobile' : 'desktop'} ${project.name}`}
+      width={mobile ? 585 : 1200}
+      height={mobile ? 1266 : 750}
       loading="lazy"
     />
   );
