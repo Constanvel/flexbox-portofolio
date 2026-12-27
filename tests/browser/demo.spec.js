@@ -56,7 +56,7 @@ test('project cards support keyboard activation, modal focus, locking, Escape an
   }
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog', {
-    name: 'Menfess Spenthree',
+    name: 'SakuPintar',
   });
   const close = page.getByRole('button', { name: 'Tutup detail karya' });
   await expect(dialog).toBeVisible();

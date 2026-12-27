@@ -42,23 +42,21 @@ export const works = [
     ],
   },
   {
-    id: 'menfess',
+    id: 'sakupintar',
     code: 'WEB-03',
-    name: 'Menfess Spenthree',
-    type: 'Platform komunitas sekolah',
-    url: 'https://menfess-spenthree.vercel.app/',
-    image: 'menfess',
+    name: 'SakuPintar',
+    type: 'Aplikasi keuangan pelajar',
+    url: 'https://sakupintar.flexbox.web.id/',
+    image: 'sakupintar',
     summary:
-      'Ruang menfess anonim untuk warga SMP Negeri 3 Sokaraja: titip pesan, cerita, apresiasi, dan aspirasi ke OSIS.',
+      'Pelajar bisa mencatat uang saku, mengatur anggaran, dan memantau target tabungan.',
     context:
-      'Siswa ingin menyampaikan pesan tanpa menyebut nama, tetapi isinya harus tetap saling menghargai. Setiap kiriman perlu diperiksa sebelum tayang.',
+      'SakuPintar membantu pelajar melihat ke mana uang sakunya digunakan dan berapa yang tersisa untuk ditabung.',
     features: [
-      'Nama pengirim tidak ditampilkan; setiap menfess divalidasi sebelum tayang',
-      'Linimasa dengan filter Menfess, Aspirasi, Curhat, dan Apresiasi',
-      'Status tayang di website dan antrean unggah ke Instagram',
-      'Navigasi bawah ala aplikasi: Tulis, Peringkat, Status, Panduan',
+      'Catatan pemasukan dan pengeluaran',
+      'Anggaran dan target tabungan',
+      'Ekspor rekap keuangan ke Excel',
     ],
-    stack: ['Vite'],
   },
   {
     id: 'flexboard',
