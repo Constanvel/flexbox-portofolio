@@ -727,7 +727,7 @@ button {
 }
 .shows-mobile .responsive-preview-frame {
   width: min(100%, 320px);
-  aspect-ratio: 0.58;
+  aspect-ratio: 585 / 1266;
 }
 .responsive-desktop,
 .responsive-mobile {
