@@ -76,6 +76,16 @@ export const works = [
     ],
   },
   {
+    id: 'mpk',
+    code: 'WEB-05',
+    name: 'Website MPK',
+    type: 'Organisasi siswa',
+    status: 'Sedang dijeda',
+    summary: 'Website untuk mendukung proses reorganisasi MPK di sekolah.',
+    context:
+      'MPK menggunakan website ini untuk mendukung pergantian kepengurusan. Situs sedang tidak aktif.',
+  },
+  {
     id: 'absensiku',
     code: 'WEB-06',
     name: 'AbsensiPro',

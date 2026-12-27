@@ -44,7 +44,7 @@ test('project cards support keyboard activation, modal focus, locking, Escape an
   await allWorks.click();
   await expect(page).toHaveURL('/karya');
   const cards = page.getByRole('button', { name: /^Lihat karya/ });
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(6);
   await expect(cards.first()).toHaveAccessibleName(
     'Lihat karya SMK Telkom Purwokerto',
   );
@@ -99,7 +99,7 @@ test('live work dialog links to the site and passes Axe', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/karya');
   await expect(page.getByRole('button', { name: /^Lihat karya/ })).toHaveCount(
-    5,
+    6,
   );
   await page
     .getByRole('button', { name: 'Lihat karya Pijarumi' })
@@ -153,7 +153,7 @@ test('touch devices use native scrolling and accessible modal menu navigation', 
   await menu.getByRole('link', { name: /Karya/ }).tap();
   await expect(page).toHaveURL('/karya');
   await expect(page.getByRole('button', { name: /^Lihat karya/ })).toHaveCount(
-    5,
+    6,
   );
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
