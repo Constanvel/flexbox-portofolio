@@ -6,12 +6,13 @@ export default function Work({ onOpen }) {
   return (
     <div className="container work-page">
       <header className="page-intro work-intro blueprint-intro">
-        <p className="eyebrow">Karya · {works.length} website</p>
+        <p className="eyebrow">Karya · {works.length} proyek</p>
         <LineTitle>Karya kami.</LineTitle>
         <div className="work-description">
           <p>
-            Dari informasi pendaftaran sekolah hingga pencatatan kas tim. Pilih
-            proyek untuk melihat tampilan desktop dan HP.
+            Dari pendaftaran sekolah dan pembelajaran bahasa Inggris hingga
+            pengelolaan uang saku dan absensi karyawan. Pilih proyek untuk
+            melihat detailnya.
           </p>
         </div>
       </header>
