@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 
 const published = [
   ['SMK Telkom Purwokerto', 'https://smktelkom-pwt.sch.id/', 'smktelkom'],
+  ['Pijarumi', 'https://pijarumi.flexbox.web.id/', 'pijarumi'],
 ];
 
 for (const [name, url, image] of published) {
