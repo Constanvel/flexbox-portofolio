@@ -145,9 +145,11 @@ export default function ProjectDialog({ project, onClose, reduced, trigger }) {
         <section>
           <h3>Konteks</h3>
           <p>{project.context}</p>
-          <p className="study-stack">
-            Dibangun dengan {project.stack.join(', ')}
-          </p>
+          {project.stack?.length > 0 && (
+            <p className="study-stack">
+              Dibangun dengan {project.stack.join(', ')}
+            </p>
+          )}
         </section>
         <section>
           <h3>Yang kami kerjakan</h3>
