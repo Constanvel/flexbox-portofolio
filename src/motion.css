@@ -15,6 +15,7 @@
   .button:is(:hover, :focus-visible) .button-arrow-track {
     transform: none;
   }
+  .project-open:hover .project-image > .project-shot,
   .project-open:is(:hover, :focus-visible) .project-cutout {
     transform: none;
   }
