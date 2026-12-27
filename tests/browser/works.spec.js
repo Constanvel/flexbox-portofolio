@@ -4,6 +4,7 @@ const published = [
   ['SMK Telkom Purwokerto', 'https://smktelkom-pwt.sch.id/', 'smktelkom'],
   ['Pijarumi', 'https://pijarumi.flexbox.web.id/', 'pijarumi'],
   ['SakuPintar', 'https://sakupintar.flexbox.web.id/', 'sakupintar'],
+  ['EcoCity', 'https://eco-city-one.vercel.app/#/learn', 'ecocity'],
 ];
 
 for (const [name, url, image] of published) {
