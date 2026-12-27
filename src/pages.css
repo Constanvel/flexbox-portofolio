@@ -148,6 +148,27 @@
   border-radius: var(--radius-2);
   object-fit: cover;
 }
+.studio,
+.process,
+.about-page .support-intro {
+  isolation: isolate;
+}
+.studio-media,
+.process-media,
+.about-team-photo {
+  position: relative;
+}
+.studio-media::before,
+.process-media::before,
+.about-team-photo::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12% max(-10%, calc(0px - var(--space-gutter)));
+  background: url('/images/titik/jejak.webp') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 9% 91%, transparent);
+  pointer-events: none;
+}
 .studio-media img {
   aspect-ratio: 1280 / 959;
   object-position: center;
@@ -164,7 +185,21 @@
   font-size: 1.1875rem;
 }
 
+/* The dot grid is already rasterized. No animation or canvas is needed. */
+.dot-art {
+  display: block;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* ---------- Services ---------- */
+.home-services,
+.studio,
+.process,
+.home-faq {
+  padding-block: clamp(44px, 5vw, 80px);
+}
 .service-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -172,16 +207,19 @@
 }
 .service-card {
   display: grid;
-  align-content: start;
-  gap: 12px;
-  height: 100%;
-  min-height: 280px;
-  padding: 28px;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 10px;
+  padding: clamp(20px, 2vw, 30px);
+  background: linear-gradient(#e1efff, white 69%);
   border: 1px solid var(--color-divider);
 }
+.service-card .dot-art {
+  width: min(100%, clamp(156px, 15vw, 224px));
+  justify-self: center;
+  margin: -22px 0 8px;
+}
 .service-card h3 {
-  margin-top: auto;
-  padding-top: 48px;
+  margin: 0;
 }
 .service-help {
   display: flex;
@@ -193,9 +231,21 @@
 
 /* ---------- Karya ---------- */
 .home-work {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding-block: clamp(48px, 5vw, 80px) clamp(64px, 7vw, 112px);
   background: var(--color-accent);
   color: var(--color-on-accent);
+}
+.home-work::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-surface);
+  opacity: 0.46;
+  mask: url('/images/titik/jejak.webp') center 78% / 100% 75% no-repeat;
 }
 .home-work .text-link {
   color: inherit;
@@ -303,11 +353,11 @@
   align-items: start;
 }
 .process-media img {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;
 }
 /* Offset the second photo for rhythm without tilting it. */
 .process-media figure:nth-child(2) {
-  margin-top: 15%;
+  margin-top: 34%;
 }
 .process-copy {
   display: grid;
@@ -341,6 +391,22 @@
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: 48px;
+}
+.home-faq header,
+.support-faq .support-section-heading {
+  align-self: start;
+  margin-bottom: 0;
+}
+.home-faq header::after,
+.support-faq .support-section-heading::after {
+  content: '';
+  display: block;
+  width: min(72%, 300px);
+  aspect-ratio: 4 / 3;
+  background: url('/images/titik/faq.webp') center / contain no-repeat;
+}
+.support-faq .support-section-heading::after {
+  width: min(56%, 220px);
 }
 .home-faq h2,
 .support-section-heading h2 {
@@ -400,72 +466,67 @@ details[open] .faq-indicator::after {
 /* ---------- Closing & bottom CTA ---------- */
 .closing-inner {
   display: grid;
+  grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
   justify-items: start;
-  gap: 24px;
-  padding: clamp(36px, 6vw, 88px);
+  gap: 20px;
+  padding: clamp(32px, 5vw, 72px);
   border-radius: var(--radius-3);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: #deedff;
 }
-.closing-inner p {
+.closing-inner::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1 / 5;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: url('/images/titik/flexbox.webp') center / contain no-repeat;
+}
+.closing-inner p:not(.label, .eyebrow) {
   max-width: 44ch;
   font-size: 1.1875rem;
-  color: var(--color-on-accent);
-}
-.closing-inner .button-arrow-orb {
-  color: var(--color-text);
-  background: var(--color-surface);
-}
-.support-bottom-cta {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 32px;
-  padding: clamp(32px, 6vw, 80px);
-  border-radius: var(--radius-3);
-  background: var(--color-surface-alt);
 }
 .closing-inner h2 {
   max-width: 18ch;
   font-size: var(--text-h1);
 }
 .support-bottom-cta {
-  margin-top: var(--space-section);
+  margin-top: clamp(44px, 5vw, 80px);
 }
-.support-bottom-cta h2 {
-  margin-block: 16px;
-  max-width: 18ch;
-}
-
-/* Keep the halftone outside the text column. Crop instead of shrinking
-   the dots to fit a narrow screen. */
-.blueprint-intro,
-.about-page .support-intro {
+/* Page-specific objects occupy their own column beside the copy. */
+.blueprint-intro {
   position: relative;
-  isolation: isolate;
 }
-.blueprint-intro::before,
-.about-page .support-intro::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--blueprint);
+.work-intro {
+  --intro-art: url('/images/titik/karya.webp');
+}
+.services-page {
+  --intro-art: url('/images/titik/layanan.webp');
+}
+.contact-page {
+  --intro-art: url('/images/titik/kontak.webp');
+}
+.not-found {
+  --intro-art: url('/images/titik/hilang.webp');
 }
 .blueprint-intro::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
   right: var(--space-gutter);
-  top: clamp(126px, 11vw, 164px);
-  width: 36%;
-  height: clamp(210px, 21vw, 300px);
-  background-size: 148% auto;
-  background-position: 70% 30%;
-  mask-image: radial-gradient(ellipse 52% 50%, black 55%, transparent);
+  top: 50%;
+  transform: translateY(-40%);
+  width: min(34%, 420px);
+  aspect-ratio: 4/3;
+  background: var(--intro-art) center / contain no-repeat;
 }
 @media (min-width: 961px) {
   .blueprint-intro > :is(h1, p, .work-description, .support-jump-links) {
-    max-width: min(60%, 48rem);
+    max-width: min(57%, 48rem);
   }
   .work-intro::before {
+    width: min(35%, 380px);
     right: 0;
   }
   .work-intro h1 {
@@ -474,27 +535,23 @@ details[open] .faq-indicator::after {
 }
 @media (max-width: 960px) {
   .blueprint-intro::before {
-    width: min(34%, 210px);
-    height: 68px;
-    top: 86px;
-    background-size: 330px auto;
-    background-position: 76% 40%;
-    opacity: 0.85;
+    top: 96px;
+    transform: none;
+    width: min(28%, 138px);
+    height: 70px;
+    background-position: right center;
   }
   .blueprint-intro .eyebrow {
     max-width: 61%;
+  }
+  .blueprint-intro h1 {
+    margin-top: 38px;
   }
 }
 
 /* ---------- Support pages ---------- */
 .support-intro h1 {
   max-width: min(18ch, 100%);
-}
-.about-page .support-intro::before {
-  aspect-ratio: 12 / 7;
-  bottom: 8%;
-  right: 0;
-  width: min(48%, 560px);
 }
 .about-page .support-intro {
   display: grid;
@@ -528,10 +585,6 @@ details[open] .faq-indicator::after {
 @media (max-width: 760px) {
   .about-page .support-intro {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .about-page .support-intro::before {
-    bottom: 14%;
-    width: 100%;
   }
   .about-team-photo {
     width: 84%;
@@ -576,6 +629,10 @@ details[open] .faq-indicator::after {
 .service-editorial-heading h2 {
   margin-bottom: 12px;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+.service-editorial-heading .dot-art {
+  width: min(74%, 220px);
+  margin-top: 24px;
 }
 .service-editorial-detail {
   display: grid;
@@ -844,7 +901,7 @@ details[open] .faq-indicator::after {
   font-size: 1.1875rem;
 }
 .not-found {
-  padding-top: clamp(132px, 12vw, 180px);
+  padding-top: clamp(160px, 14vw, 200px);
 }
 .not-found h1 {
   margin-block: 20px 24px;
@@ -853,10 +910,19 @@ details[open] .faq-indicator::after {
 @media (max-width: 1023px) {
   .studio,
   .process {
-    grid-template-columns: 1fr;
+    gap: 42px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .process-media img {
+    aspect-ratio: 3 / 4;
+  }
+  .process-media figure:nth-child(2) {
+    margin-top: 15%;
   }
   .process-media {
     max-width: 560px;
+    justify-self: center;
+    width: 100%;
   }
 }
 @media (max-width: 860px) {
@@ -875,25 +941,73 @@ details[open] .faq-indicator::after {
     grid-template-columns: 1fr;
   }
   .service-card {
-    min-height: 0;
-    padding: 22px;
-    grid-template-columns: auto 1fr;
-    gap: 8px 16px;
+    grid-template-columns: minmax(0, 1fr) 30%;
+    grid-template-rows: auto auto;
+    padding: 20px;
+    gap: 8px 12px;
   }
-  .service-card h3 {
-    padding-top: 0;
+  .service-card .dot-art,
+  .service-editorial-heading .dot-art {
+    margin: 0;
+    width: min(100%, 144px);
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
   }
   .service-card p {
-    grid-column: 2;
+    grid-column: 1 / -1;
+  }
+  .service-editorial-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28%;
+    gap: 8px 16px;
+  }
+  .service-editorial-heading h2 {
+    margin-bottom: 0;
+  }
+  .home-work::before {
+    mask-repeat: repeat-y;
+    mask-size: 132% 35%;
   }
   .project-fan {
     grid-template-columns: minmax(0, 1fr);
     max-width: 480px;
   }
 
-  .support-bottom-cta {
-    flex-direction: column;
-    align-items: start;
+  .home-faq header,
+  .support-faq .support-section-heading {
+    position: relative;
+    padding-right: 29%;
+  }
+  .home-faq header::after,
+  .support-faq .support-section-heading::after {
+    position: absolute;
+    width: 28%;
+    max-width: 150px;
+    inset: 0 0 0 auto;
+    margin-block: auto;
+    max-height: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .closing-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 22px;
+    gap: 18px;
+  }
+  .closing-inner::after {
+    grid-area: auto;
+    width: min(100%, 258px);
+  }
+  .closing-inner h2 {
+    font-size: clamp(2rem, 8.5vw, 3.5rem);
+  }
+  .closing-inner p:not(.label, .eyebrow) {
+    font-size: var(--text-body);
+  }
+  .closing-inner .button {
+    white-space: normal;
+    max-width: 100%;
   }
 }
 @media (max-width: 560px) {
