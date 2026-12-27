@@ -457,7 +457,7 @@ button {
 
 /* ---------- Section heading ---------- */
 .page-intro {
-  padding-top: clamp(132px, 12vw, 180px);
+  padding-top: clamp(136px, 12vw, 180px);
   padding-bottom: 48px;
 }
 .page-intro h1 {
