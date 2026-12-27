@@ -136,7 +136,7 @@ export const team = [
 
 // Testimoni klien. Bagian ini tampil di Beranda begitu ada isinya.
 // Contoh isi:
-// { quote: 'Kutipan klien.', name: 'Nama', role: 'Pemilik SAGARA', work: 'sagara' }
+// { quote: 'Kutipan klien.', name: 'Nama', role: 'Perwakilan sekolah', work: 'smktelkom' }
 // work (opsional) = id karya di works.js; kodenya (WEB-01) ikut tampil.
 export const testimonials = [];
 

@@ -1,4 +1,4 @@
-// Live websites built by the team. Copy is based on what each site shows.
+// Urutan proyek menentukan karya utama dan pilihan di Beranda.
 export const works = [
   {
     id: 'smktelkom',
