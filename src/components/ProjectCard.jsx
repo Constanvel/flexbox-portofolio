@@ -1,5 +1,10 @@
 import { Arrow } from './Button';
-export default function ProjectCard({ project, onOpen, featured = false }) {
+export default function ProjectCard({
+  project,
+  onOpen,
+  featured = false,
+  compact = false,
+}) {
   return (
     <article
       className={`project-card ${featured ? 'is-featured' : ''}`}
@@ -34,7 +39,11 @@ export default function ProjectCard({ project, onOpen, featured = false }) {
         </span>
         <span className="project-meta">
           <span className="eyebrow">
-            <span className="project-code">{project.code}</span> ·{' '}
+            {!compact && (
+              <>
+                <span className="project-code">{project.code}</span> ·{' '}
+              </>
+            )}
             {project.type}
           </span>
           <span className="project-card-title">{project.name}</span>

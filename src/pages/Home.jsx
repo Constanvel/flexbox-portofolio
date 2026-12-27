@@ -24,19 +24,23 @@ export default function Home({ onOpen }) {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero-inner">
           <div className="hero-copy">
+            <p className="hero-brand" data-hero-support>
+              FlexBox Studio
+            </p>
             <LineTitle
               id="hero-title"
               lines={['Website untuk', 'usaha dan', 'sekolah.']}
             />
             <div className="hero-foot" data-hero-support>
               <p>
-                Kami merancang website yang memudahkan pelanggan menemukan
-                layanan dan calon siswa memilih jurusan.
+                Kami membuat website dan aplikasi untuk bisnis dan pendidikan,
+                dari katalog produk hingga pendaftaran siswa dan platform
+                belajar.
               </p>
               <div className="hero-actions">
                 <Button href="/kontak">Bahas proyek</Button>
-                <a className="text-link" href="/karya">
-                  Lihat karya
+                <a className="text-link" href="#karya-pilihan">
+                  Lihat karya <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
@@ -66,6 +70,7 @@ export default function Home({ onOpen }) {
               </div>
             </div>
             <figcaption>
+              <span>{hero.type}</span>
               <button
                 className="text-link"
                 aria-haspopup="dialog"
@@ -78,7 +83,11 @@ export default function Home({ onOpen }) {
         </div>
       </section>
 
-      <section className="home-work" aria-labelledby="work-title">
+      <section
+        id="karya-pilihan"
+        className="home-work"
+        aria-labelledby="work-title"
+      >
         <div className="container">
           <header className="section-heading">
             <h2 id="work-title">Karya pilihan</h2>
@@ -87,8 +96,13 @@ export default function Home({ onOpen }) {
             </Button>
           </header>
           <div className="project-fan">
-            {works.slice(0, 3).map((project) => (
-              <ProjectCard key={project.id} project={project} onOpen={onOpen} />
+            {works.slice(1, 4).map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onOpen={onOpen}
+                compact
+              />
             ))}
           </div>
         </div>
@@ -140,16 +154,15 @@ export default function Home({ onOpen }) {
         </figure>
         <div className="studio-copy" data-reveal>
           <p className="label">Tentang studio</p>
-          <h2 id="studio-title">
-            Untuk kedai, toko, dan jasa yang ingin mudah ditemukan.
-          </h2>
+          <h2 id="studio-title">Tim di balik FlexBox Studio.</h2>
           <p>
-            Pelanggan Anda membuka website untuk mencari jawaban: apa yang Anda
-            tawarkan, di mana Anda berada, dan bagaimana cara menghubungi Anda.
-            Kami memastikan jawaban itu ada di tempat yang tepat.
+            Kami berdiskusi langsung dengan Anda untuk memahami siapa yang akan
+            menggunakan website atau aplikasi Anda. Dari situ, kami menyusun
+            alur, merancang tampilan, dan menguji hasilnya di ponsel dan
+            desktop.
           </p>
           <Button href="/tentang" secondary>
-            Kenali cara kerja kami
+            Kenali tim kami
           </Button>
         </div>
       </section>
@@ -247,12 +260,10 @@ export default function Home({ onOpen }) {
       <section className="container closing" aria-labelledby="closing-title">
         <div className="closing-inner" data-reveal>
           <p className="label">Mulai sekarang</p>
-          <h2 id="closing-title">
-            Ceritakan usaha Anda. Kami bantu susun websitenya.
-          </h2>
+          <h2 id="closing-title">Apa yang ingin Anda buat?</h2>
           <p>
-            Tidak perlu brief lengkap. Cerita singkat tentang usaha Anda sudah
-            cukup.
+            Ceritakan kebutuhan bisnis atau sekolah Anda. Kami bantu menentukan
+            fitur dan langkah pertama untuk proyek Anda.
           </p>
           <Button href="/kontak">Bahas proyek</Button>
         </div>

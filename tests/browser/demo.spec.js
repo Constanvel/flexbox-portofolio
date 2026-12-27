@@ -24,9 +24,9 @@ test('project cards support keyboard activation, modal focus, locking, Escape an
     3,
   );
   await expect(page.locator('.project-fan .project-card-title')).toHaveText([
-    'SMK Telkom Purwokerto',
     'Pijarumi',
     'SakuPintar',
+    'EcoCity',
   ]);
   await expect(page.locator('main section').nth(1)).toHaveAttribute(
     'aria-labelledby',
@@ -40,6 +40,11 @@ test('project cards support keyboard activation, modal focus, locking, Escape an
   await expect(detail.locator('.study-preview')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(featured).toBeFocused();
+  await page.getByRole('link', { name: 'Lihat karya', exact: true }).click();
+  await expect(page).toHaveURL('/#karya-pilihan');
+  await expect(
+    page.getByRole('heading', { name: 'Karya pilihan' }),
+  ).toBeInViewport();
   const allWorks = page.getByRole('link', { name: 'Semua karya' });
   await allWorks.scrollIntoViewIfNeeded();
   await expect(page.locator('.home-work header')).toHaveCSS('opacity', '1');

@@ -19,8 +19,7 @@ export default function Footer({ scrollTo }) {
             <span>FlexBox</span>
           </a>
           <p className="footer-lead">
-            Website bisnis, katalog produk, dan pembaruan website untuk UMKM dan
-            usaha lokal.
+            Website dan aplikasi untuk bisnis, sekolah, dan lembaga pendidikan.
           </p>
         </div>
         <nav className="footer-col" aria-label="Navigasi footer">
@@ -55,7 +54,7 @@ export default function Footer({ scrollTo }) {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} FlexBox</span>
-        <span>Tim pengembang website untuk UMKM.</span>
+        <span>Desain dan pengembangan website.</span>
       </div>
       <p className="footer-wordmark" aria-hidden="true">
         FlexBox
