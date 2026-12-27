@@ -148,6 +148,27 @@
   border-radius: var(--radius-2);
   object-fit: cover;
 }
+.studio,
+.process,
+.about-page .support-intro {
+  isolation: isolate;
+}
+.studio-media,
+.process-media,
+.about-team-photo {
+  position: relative;
+}
+.studio-media::before,
+.process-media::before,
+.about-team-photo::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12% -10%;
+  background: url('/images/titik/jejak.webp') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 9% 91%, transparent);
+  pointer-events: none;
+}
 .studio-media img {
   aspect-ratio: 1280 / 959;
   object-position: center;
@@ -173,6 +194,12 @@
 }
 
 /* ---------- Services ---------- */
+.home-services,
+.studio,
+.process,
+.home-faq {
+  padding-block: clamp(44px, 5vw, 80px);
+}
 .service-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -204,9 +231,21 @@
 
 /* ---------- Karya ---------- */
 .home-work {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding-block: clamp(48px, 5vw, 80px) clamp(64px, 7vw, 112px);
   background: var(--color-accent);
   color: var(--color-on-accent);
+}
+.home-work::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-surface);
+  opacity: 0.46;
+  mask: url('/images/titik/jejak.webp') center 78% / 100% 75% no-repeat;
 }
 .home-work .text-link {
   color: inherit;
@@ -314,11 +353,11 @@
   align-items: start;
 }
 .process-media img {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;
 }
 /* Offset the second photo for rhythm without tilting it. */
 .process-media figure:nth-child(2) {
-  margin-top: 15%;
+  margin-top: 34%;
 }
 .process-copy {
   display: grid;
@@ -448,35 +487,39 @@ details[open] .faq-indicator::after {
   max-width: 18ch;
 }
 
-/* Keep the halftone outside the text column. Crop instead of shrinking
-   the dots to fit a narrow screen. */
-.blueprint-intro,
-.about-page .support-intro {
+/* Page-specific objects occupy their own column beside the copy. */
+.blueprint-intro {
   position: relative;
-  isolation: isolate;
 }
-.blueprint-intro::before,
-.about-page .support-intro::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--blueprint);
+.work-intro {
+  --intro-art: url('/images/titik/karya.webp');
+}
+.services-page {
+  --intro-art: url('/images/titik/layanan.webp');
+}
+.contact-page {
+  --intro-art: url('/images/titik/kontak.webp');
+}
+.not-found {
+  --intro-art: url('/images/titik/hilang.webp');
 }
 .blueprint-intro::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
   right: var(--space-gutter);
-  top: clamp(126px, 11vw, 164px);
-  width: 36%;
-  height: clamp(210px, 21vw, 300px);
-  background-size: 148% auto;
-  background-position: 70% 30%;
-  mask-image: radial-gradient(ellipse 52% 50%, black 55%, transparent);
+  top: 50%;
+  transform: translateY(-40%);
+  width: min(34%, 420px);
+  aspect-ratio: 4/3;
+  background: var(--intro-art) center / contain no-repeat;
 }
 @media (min-width: 961px) {
   .blueprint-intro > :is(h1, p, .work-description, .support-jump-links) {
-    max-width: min(60%, 48rem);
+    max-width: min(57%, 48rem);
   }
   .work-intro::before {
+    width: min(35%, 380px);
     right: 0;
   }
   .work-intro h1 {
@@ -485,27 +528,23 @@ details[open] .faq-indicator::after {
 }
 @media (max-width: 960px) {
   .blueprint-intro::before {
-    width: min(34%, 210px);
-    height: 68px;
-    top: 86px;
-    background-size: 330px auto;
-    background-position: 76% 40%;
-    opacity: 0.85;
+    top: 96px;
+    transform: none;
+    width: min(28%, 138px);
+    height: 70px;
+    background-position: right center;
   }
   .blueprint-intro .eyebrow {
     max-width: 61%;
   }
+  .blueprint-intro h1 {
+    margin-top: 38px;
+  }
 }
 
-/* ---------- Support pages ---------- */
+/* ---------- Support pages/* ---------- Support pages ---------- */
 .support-intro h1 {
   max-width: min(18ch, 100%);
-}
-.about-page .support-intro::before {
-  aspect-ratio: 12 / 7;
-  bottom: 8%;
-  right: 0;
-  width: min(48%, 560px);
 }
 .about-page .support-intro {
   display: grid;
@@ -539,10 +578,6 @@ details[open] .faq-indicator::after {
 @media (max-width: 760px) {
   .about-page .support-intro {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .about-page .support-intro::before {
-    bottom: 14%;
-    width: 100%;
   }
   .about-team-photo {
     width: 84%;
@@ -859,19 +894,32 @@ details[open] .faq-indicator::after {
   font-size: 1.1875rem;
 }
 .not-found {
-  padding-top: clamp(132px, 12vw, 180px);
+  padding-top: clamp(160px, 14vw, 200px);
 }
 .not-found h1 {
   margin-block: 20px 24px;
 }
 
 @media (max-width: 1023px) {
+  .studio-media::before,
+  .process-media::before {
+    inset: -12% -5%;
+  }
   .studio,
   .process {
-    grid-template-columns: 1fr;
+    gap: 42px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .process-media img {
+    aspect-ratio: 3 / 4;
+  }
+  .process-media figure:nth-child(2) {
+    margin-top: 15%;
   }
   .process-media {
     max-width: 560px;
+    justify-self: center;
+    width: 100%;
   }
 }
 @media (max-width: 860px) {
@@ -913,6 +961,10 @@ details[open] .faq-indicator::after {
   }
   .service-editorial-heading h2 {
     margin-bottom: 0;
+  }
+  .home-work::before {
+    mask-repeat: repeat-y;
+    mask-size: 132% 35%;
   }
   .project-fan {
     grid-template-columns: 1fr;
