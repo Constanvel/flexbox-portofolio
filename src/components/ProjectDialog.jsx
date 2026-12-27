@@ -88,7 +88,7 @@ export default function ProjectDialog({ project, onClose, reduced, trigger }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Kunjungi {new URL(project.url).hostname}
+          Kunjungi {project.name}
           <span aria-hidden="true"> ↗</span>
         </a>
       </div>
