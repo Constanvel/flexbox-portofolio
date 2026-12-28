@@ -125,7 +125,7 @@ export default function Home({ onOpen }) {
           {services.map((service) => (
             <article className="service-card" key={service.number} data-reveal>
               <span className="service-number">{service.number}</span>
-              <DotArt name={service.art} />
+              <DotArt name={service.slug} />
               <h3>{service.title}</h3>
               <p>{service.audience}</p>
             </article>
