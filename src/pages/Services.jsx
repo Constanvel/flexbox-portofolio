@@ -43,7 +43,7 @@ export default function Services() {
               <div className="service-editorial-heading">
                 <h2>{service.title}</h2>
                 <p>{service.audience}</p>
-                <DotArt name={service.art} />
+                <DotArt name={service.slug} />
               </div>
               <div className="service-editorial-detail">
                 <p>{service.need}</p>
@@ -54,7 +54,10 @@ export default function Services() {
                   ))}
                 </ul>
                 <p className="support-note">{service.scope}</p>
-                <a className="text-link" href="/kontak">
+                <a
+                  className="text-link"
+                  href={`/kontak?layanan=${service.slug}`}
+                >
                   Bahas {service.title.toLowerCase()}{' '}
                   <span aria-hidden="true">↗</span>
                 </a>

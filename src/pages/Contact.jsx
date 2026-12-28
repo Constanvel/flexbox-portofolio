@@ -1,14 +1,33 @@
-import { titles, channels, contact } from '../data/content';
+import { useEffect, useState } from 'react';
+import { titles, channels, contact, services } from '../data/content';
 import ContactIcon from '../components/ContactIcon';
 import '../pages.css';
 
+function whatsappLink(message) {
+  const url = new URL(`https://wa.me/${contact.whatsapp}`);
+  if (message) url.searchParams.set('text', message);
+  return url.href;
+}
+
 export default function Contact() {
+  const [service, setService] = useState(null);
+
+  // The pre-rendered contact page is shared by all service URLs.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('layanan');
+    setService(services.find((item) => item.slug === slug) ?? null);
+  }, []);
+
+  const chatUrl = whatsappLink(
+    service && `Halo FlexBox, saya ${service.inquiry}`,
+  );
+
   function sendWhatsApp(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = data.get('name').trim();
     const text = `Halo FlexBox, saya ${name}.\n\n${data.get('needs').trim()}`;
-    const url = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+    const url = whatsappLink(text);
     const tab = window.open(url, '_blank');
     if (tab) tab.opener = null;
     else window.location.href = url;
@@ -22,13 +41,12 @@ export default function Contact() {
       >
         <p className="eyebrow">Kontak</p>
         <h1>{titles.contact}</h1>
-        <p>Chat langsung atau isi formulir singkat untuk menyiapkan pesan.</p>
-        <a
-          className="button"
-          href={`https://wa.me/${contact.whatsapp}`}
-          target="_blank"
-          rel="noreferrer"
-        >
+        <p>
+          {service
+            ? `Pesan untuk ${service.title.toLowerCase()} sudah siap. Anda bisa mengeditnya di WhatsApp atau menambahkan detail lewat formulir.`
+            : 'Chat langsung atau isi formulir singkat untuk menyiapkan pesan.'}
+        </p>
+        <a className="button" href={chatUrl} target="_blank" rel="noreferrer">
           Chat langsung di WhatsApp <span aria-hidden="true">↗</span>
         </a>
       </header>
@@ -60,8 +78,10 @@ export default function Contact() {
                 waktu, dan anggaran.
               </p>
               <textarea
+                key={service?.slug}
                 id="contact-needs"
                 name="needs"
+                defaultValue={service ? `Saya ${service.inquiry}` : ''}
                 rows={4}
                 aria-describedby="needs-hint"
                 required
@@ -85,7 +105,7 @@ export default function Contact() {
                     {label}
                   </span>
                   <a
-                    href={href}
+                    href={label === 'WhatsApp' ? chatUrl : href}
                     {...(href.startsWith('http') && {
                       target: '_blank',
                       rel: 'noreferrer',

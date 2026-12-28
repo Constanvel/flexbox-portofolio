@@ -68,13 +68,21 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
     await expect(question).not.toHaveAttribute('open', '');
   }
   await page.getByRole('link', { name: 'Bahas website bisnis' }).click();
-  await expect(page).toHaveURL('/kontak');
+  await expect(page).toHaveURL('/kontak?layanan=bisnis');
+  const businessChat = new URL('https://wa.me/6285136971361');
+  businessChat.searchParams.set(
+    'text',
+    'Halo FlexBox, saya ingin membuat website bisnis untuk usaha saya.',
+  );
+  await expect(
+    page.getByLabel('Kebutuhan website Anda', { exact: true }),
+  ).toHaveValue('Saya ingin membuat website bisnis untuk usaha saya.');
   await expect(
     page.getByRole('link', { name: 'Chat langsung di WhatsApp' }),
-  ).toHaveAttribute('href', 'https://wa.me/6285136971361');
+  ).toHaveAttribute('href', businessChat.href);
   await expect(
     page.getByRole('link', { name: '0851-3697-1361' }),
-  ).toHaveAttribute('href', 'https://wa.me/6285136971361');
+  ).toHaveAttribute('href', businessChat.href);
   await expect(
     page.getByRole('link', { name: 'admin@flexboxstudio.site' }),
   ).toHaveAttribute('href', 'mailto:admin@flexboxstudio.site');
@@ -103,6 +111,29 @@ test('local fonts, all FAQ items and contact form hands off to WhatsApp', async 
   );
   expect(externalFonts).toEqual([]);
   expect(writes).toEqual([]);
+});
+
+test('service links prepare editable WhatsApp messages without trusting arbitrary query text', async ({
+  page,
+}) => {
+  const chat = page.getByRole('link', { name: 'Chat langsung di WhatsApp' });
+  const needs = page.getByLabel('Kebutuhan website Anda', { exact: true });
+  for (const [label, message] of [
+    ['katalog produk', 'ingin membuat katalog produk untuk usaha saya.'],
+    ['pembaruan website', 'ingin memperbarui website saya.'],
+  ]) {
+    await page.goto('/layanan');
+    await page.getByRole('link', { name: 'Bahas ' + label }).click();
+    await expect(needs).toHaveValue('Saya ' + message);
+    const url = new URL(await chat.getAttribute('href'));
+    expect(url.origin + url.pathname).toBe('https://wa.me/6285136971361');
+    expect(url.searchParams.get('text')).toBe('Halo FlexBox, saya ' + message);
+  }
+  for (const route of ['/kontak', '/kontak?layanan=pesan-bebas']) {
+    await page.goto(route);
+    await expect(chat).toHaveAttribute('href', 'https://wa.me/6285136971361');
+    await expect(needs).toHaveValue('');
+  }
 });
 
 test('each page sets its own description, canonical URL and share tags', async ({
